@@ -51,7 +51,7 @@ static void test_deadlock(void)
 
     s = make_snapshot(3, 2);
     deadlock_analyze(&s, &a);
-    check(a.stuck_count == 0 && a.cycle_len == 0, "herkes çalışıyorsa kilitlenme yok");
+    check(a.stuck_count == 0 && a.cycle_count == 0, "herkes çalışıyorsa kilitlenme yok");
 
     /* 0: A'yı tutar, B'yi ister; 1: B'yi tutar, A'yı ister; 2: A'yı ister */
     s = make_snapshot(4, 2);
@@ -61,7 +61,7 @@ static void test_deadlock(void)
     set_wait(&s, 1, STATE_WAIT_LOCK, 0);
     set_wait(&s, 2, STATE_WAIT_LOCK, 0);
     deadlock_analyze(&s, &a);
-    check(a.cycle_len == 2, "zıt sıralı iki kilit döngü oluşturur");
+    check(a.cycle_count == 1 && a.cycles[0].len == 2, "zıt sıralı iki kilit döngü oluşturur");
     check(a.stuck_count == 3 && a.stuck[2] && !a.stuck[3],
           "döngü dışındaki bloke işçi etkilenen sayılır, çalışan sayılmaz");
 
@@ -81,7 +81,7 @@ static void test_deadlock(void)
         set_wait(&s, i, STATE_WAIT_LOCK, (i + 1) % 3);
     }
     deadlock_analyze(&s, &a);
-    check(a.cycle_len == 3, "üç işçili döngü bulunur");
+    check(a.cycle_count == 1 && a.cycles[0].len == 3, "üç işçili döngü bulunur");
 
     /* Tampon döngüsü: 0 A->B, 1 B->A; ikisi de dolu tampona yazmak ister */
     s = make_snapshot(3, 2);
@@ -94,7 +94,7 @@ static void test_deadlock(void)
     check(a.stuck_count == 0, "A'yı boşaltan bir işçi varsa dolu tamponlar kilitlenme değildir");
     s.workers[2].state = STATE_DONE;
     deadlock_analyze(&s, &a);
-    check(a.cycle_len == 2, "boşaltan işçi yoksa dolu tampon döngüsü kilitlenmedir");
+    check(a.cycle_count == 1 && a.cycles[0].len == 2, "boşaltan işçi yoksa dolu tampon döngüsü kilitlenmedir");
 
     /* Karışık: 0 A kilidini tutup B'de yer bekler, B'nin okuyucusu A'yı bekler */
     s = make_snapshot(2, 2);
@@ -105,7 +105,7 @@ static void test_deadlock(void)
     set_wait(&s, 0, STATE_WAIT_SLOT, 1);
     set_wait(&s, 1, STATE_WAIT_LOCK, 0);
     deadlock_analyze(&s, &a);
-    check(a.cycle_len == 2, "kilit + semafor karışık döngüsü bulunur");
+    check(a.cycle_count == 1 && a.cycles[0].len == 2, "kilit + semafor karışık döngüsü bulunur");
 
     /* Kısa (1-2) ve uzun (0-1-2) döngü birlikte: kısa olan raporlanmalı.
      * 2, A tamponunda yer bekler; A'nın okuyucuları 0 ve 1'dir. */
@@ -117,7 +117,37 @@ static void test_deadlock(void)
     set_wait(&s, 1, STATE_WAIT_LOCK, 1);
     set_wait(&s, 2, STATE_WAIT_SLOT, 0);
     deadlock_analyze(&s, &a);
-    check(a.stuck_count == 3 && a.cycle_len == 2, "birden fazla döngüde en kısası seçilir");
+    check(a.stuck_count == 3 && a.cycle_count == 1 && a.cycles[0].len == 2, "birden fazla döngüde en kısası seçilir");
+
+    /* İki bağımsız kilitlenme: 0-1 (A, B kilitleri) ve 2-3 (C, D kilitleri).
+     * 4, yalnızca ikinci kilitlenme yüzünden bekler. */
+    s = make_snapshot(5, 4);
+    for (int i = 0; i < 4; i++) {
+        s.lock_owner[i] = i;
+        set_wait(&s, i, STATE_WAIT_LOCK, i ^ 1);
+    }
+    set_wait(&s, 4, STATE_WAIT_LOCK, 2);
+    deadlock_analyze(&s, &a);
+    check(a.cycle_count == 2 && a.cycles[0].len == 2 && a.cycles[1].len == 2,
+          "aynı anda oluşan iki bağımsız kilitlenme de bulunur");
+    check(!a.cycles[0].affected[4] && a.cycles[1].affected[4] && !a.cycles[1].affected[0],
+          "etkilenen işçi yalnızca kendi kilitlenmesinde listelenir");
+
+    /* 0-1 asıl kilitlenme. 2 ve 3 de birbirini bekler, ama 2'yi 0 da
+     * serbest bırakabilir: 0-1 çözülürse onlar da çözülür. */
+    s = make_snapshot(4, 3);
+    s.lock_owner[0] = 0;
+    s.lock_owner[1] = 1;
+    s.workers[0].in = s.workers[3].in = 2;
+    s.workers[2].out = 2;
+    set_wait(&s, 0, STATE_WAIT_LOCK, 1);
+    set_wait(&s, 1, STATE_WAIT_LOCK, 0);
+    set_wait(&s, 2, STATE_WAIT_SLOT, 2);
+    set_wait(&s, 3, STATE_WAIT_ITEM, 2);
+    deadlock_analyze(&s, &a);
+    check(a.stuck_count == 4 && a.cycle_count == 1 && a.cycles[0].workers[0] < 2 &&
+              a.cycles[0].affected[2] && a.cycles[0].affected[3],
+          "başka bir kilitlenmenin sonucu olan döngü ayrıca sayılmaz");
 
     /* Boş tamponda bekleyen tüketici, uyuyan üretici */
     s = make_snapshot(2, 1);

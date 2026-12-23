@@ -118,19 +118,71 @@ static int shortest_cycle_from(const snapshot_t *s, const analysis_t *a, int sta
     return 0;
 }
 
+/* reach[i][j]: takılmış i işçisi, bekleme kenarlarını izleyerek j'ye ulaşır mı?
+ * (Warshall geçişli kapanış algoritması) */
+static void find_reachable(const snapshot_t *s, const analysis_t *a,
+                           bool reach[MAX_WORKERS][MAX_WORKERS])
+{
+    int n = s->worker_count;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            reach[i][j] = a->stuck[i] && a->stuck[j] && can_release(s, i, j);
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n && reach[i][k]; j++)
+                reach[i][j] = reach[i][j] || reach[k][j];
+}
+
+/* i, bağımsız bir kilitlenmenin temsilcisi mi?
+ *   - i bir döngünün üzerinde olmalı,
+ *   - i'nin ulaştığı her döngü i'ye geri dönmeli; dönmüyorsa i'nin grubu asıl
+ *     kilitlenme değil, başka bir kilitlenmenin sonucudur,
+ *   - aynı gruptaki işçilerden yalnızca en küçük numaralısı temsilcidir. */
+static bool is_representative(int n, bool reach[MAX_WORKERS][MAX_WORKERS], int i)
+{
+    if (!reach[i][i])
+        return false;
+    for (int j = 0; j < n; j++) {
+        if (!reach[i][j] || !reach[j][j])
+            continue;
+        if (!reach[j][i] || j < i)
+            return false;
+    }
+    return true;
+}
+
 void deadlock_analyze(const snapshot_t *s, analysis_t *a)
 {
+    bool reach[MAX_WORKERS][MAX_WORKERS];
+    int n = s->worker_count;
+
     memset(a, 0, sizeof *a);
     find_stuck(s, a);
-    /* Tüm takılmış işçilerden başlayarak en kısa döngü seçilir; kullanıcıya
-     * kilitlenmenin özünü en yalın biçimde gösterir. */
-    for (int i = 0; i < s->worker_count && a->stuck_count > 0; i++) {
-        int cycle[MAX_WORKERS];
-        int len = a->stuck[i] ? shortest_cycle_from(s, a, i, cycle) : 0;
-        if (len > 0 && (a->cycle_len == 0 || len < a->cycle_len)) {
-            a->cycle_len = len;
-            memcpy(a->cycle, cycle, (size_t)len * sizeof *cycle);
+    if (a->stuck_count == 0)
+        return;
+    find_reachable(s, a, reach);
+
+    /* Aynı anda birden fazla bağımsız kilitlenme olabilir; her biri ayrı
+     * raporlanır. Bir grupta iç içe döngüler varsa en kısası seçilir ve
+     * kullanıcıya kilitlenmenin özü en yalın biçimde gösterilir. */
+    for (int r = 0; r < n; r++) {
+        if (!is_representative(n, reach, r))
+            continue;
+        cycle_t *c = &a->cycles[a->cycle_count++];
+        for (int i = r; i < n; i++) {
+            if (!reach[r][i] || !reach[i][r])
+                continue; /* Başka gruptan */
+            int found[MAX_WORKERS];
+            int len = shortest_cycle_from(s, a, i, found);
+            if (len > 0 && (c->len == 0 || len < c->len)) {
+                c->len = len;
+                memcpy(c->workers, found, (size_t)len * sizeof *found);
+            }
         }
+        for (int i = 0; i < n; i++)
+            c->affected[i] = reach[i][r];
+        for (int k = 0; k < c->len; k++)
+            c->affected[c->workers[k]] = false;
     }
 }
 
@@ -199,11 +251,11 @@ static void describe_held(const snapshot_t *s, int i, char *out, size_t cap)
  * çünkü vazgeçmesi doğrudan bir kaynağı serbest bırakır. Hiçbiri kilit
  * tutmuyorsa elinde öğe olan aktarıcı tüketici seçilir. Eşitlikte daha az
  * kurban edilmiş olan alınır; böylece aynı işçi sürekli aç kalmaz. */
-static int choose_victim(const snapshot_t *s, const analysis_t *a)
+static int choose_victim(const snapshot_t *s, const cycle_t *c)
 {
     int best = -1, best_score = 0;
-    for (int k = 0; k < a->cycle_len; k++) {
-        int i = a->cycle[k];
+    for (int k = 0; k < c->len; k++) {
+        int i = c->workers[k];
         const worker_snap_t *w = &s->workers[i];
         int score;
         if (holds_lock(s, i))
@@ -238,29 +290,26 @@ static bool abort_victim(const snapshot_t *s, int victim)
 }
 
 /* Tespit edilen kilitlenmeyi kullanıcıya gösterir. */
-static void report_deadlock(const snapshot_t *s, const analysis_t *a, double latency)
+static void report_deadlock(const snapshot_t *s, const cycle_t *c, double latency)
 {
     log_category_t detail = g_stats.deadlocks <= VERBOSE_DEADLOCKS ? LOG_DEADLOCK : LOG_MONITOR;
     char chain[384], waits[96], held[96];
     size_t len = 0;
-    for (int k = 0; k <= a->cycle_len && len < sizeof chain; k++)
+    for (int k = 0; k <= c->len && len < sizeof chain; k++)
         len += (size_t)snprintf(chain + len, sizeof chain - len, "%s%s", k ? " -> " : "",
-                                g_sys->workers[a->cycle[k % a->cycle_len]].name);
+                                g_sys->workers[c->workers[k % c->len]].name);
     log_event(LOG_DEADLOCK, "*** KİLİTLENME #%lld *** döngüsel bekleme: %s (tespit süresi %.1f ms)",
               (long long)g_stats.deadlocks, chain, latency);
 
-    for (int k = 0; k < a->cycle_len; k++) {
-        int i = a->cycle[k];
+    for (int k = 0; k < c->len; k++) {
+        int i = c->workers[k];
         describe_wait(s, i, waits, sizeof waits);
         describe_held(s, i, held, sizeof held);
         log_event(detail, "    döngüde: %s | tuttuğu kilit: %s | %s bekliyor",
                   g_sys->workers[i].name, held, waits);
     }
     for (int i = 0; i < s->worker_count; i++) {
-        bool in_cycle = false;
-        for (int k = 0; k < a->cycle_len; k++)
-            in_cycle |= a->cycle[k] == i;
-        if (a->stuck[i] && !in_cycle) {
+        if (c->affected[i]) {
             describe_wait(s, i, waits, sizeof waits);
             log_event(detail, "    etkilenen (bloke): %s | %s bekliyor", g_sys->workers[i].name, waits);
         }
@@ -270,29 +319,44 @@ static void report_deadlock(const snapshot_t *s, const analysis_t *a, double lat
 /* Döngüdeki herkes önceki taramada da AYNI beklemede takılı mıydı?
  * Kilitlenme kalıcı bir durumdur; iki taramada doğrulamak, durum kaydı
  * henüz güncellenmemiş bir işçinin yanlış alarma yol açmasını önler. */
-static bool is_confirmed(const snapshot_t *now, const analysis_t *a, const snapshot_t *prev,
+static bool is_confirmed(const snapshot_t *now, const cycle_t *c, const snapshot_t *prev,
                          const analysis_t *prev_a)
 {
-    for (int k = 0; k < a->cycle_len; k++) {
-        int i = a->cycle[k];
+    for (int k = 0; k < c->len; k++) {
+        int i = c->workers[k];
         if (!prev_a->stuck[i] || prev->workers[i].wait_seq != now->workers[i].wait_seq)
             return false;
     }
     return true;
 }
 
-static void handle_deadlock(const snapshot_t *s, const analysis_t *a, double *reported_since)
+/* Bu kilitlenme daha önce raporlandı mı? Döngüdeki herkes hâlâ raporlandığı
+ * beklemedeyse aynı kilitlenmedir; tekrar sayılmaz. Değilse yeni olarak
+ * işaretlenir. Kayıt işçi başına tutulduğu için aynı anda var olan bağımsız
+ * kilitlenmeler birbirini gizlemez. */
+static bool already_reported(const snapshot_t *s, const cycle_t *c, uint64_t *reported_seq)
 {
+    bool same = true;
+    for (int k = 0; k < c->len; k++) {
+        int i = c->workers[k];
+        same = same && reported_seq[i] == s->workers[i].wait_seq;
+        reported_seq[i] = s->workers[i].wait_seq;
+    }
+    return same;
+}
+
+static void handle_deadlock(const snapshot_t *s, const cycle_t *c, uint64_t *reported_seq)
+{
+    if (already_reported(s, c, reported_seq))
+        return;
+
     /* Döngü, son katılan işçinin beklemeye başladığı anda oluşur. */
     double formed = 0.0;
-    for (int k = 0; k < a->cycle_len; k++) {
-        double since = s->workers[a->cycle[k]].wait_since;
+    for (int k = 0; k < c->len; k++) {
+        double since = s->workers[c->workers[k]].wait_since;
         if (since > formed)
             formed = since;
     }
-    if (formed == *reported_since)
-        return; /* Kurtarma kapalıyken aynı kilitlenmeyi tekrar sayma */
-    *reported_since = formed;
 
     double latency = now_ms() - formed;
     g_stats.deadlocks++;
@@ -301,13 +365,13 @@ static void handle_deadlock(const snapshot_t *s, const analysis_t *a, double *re
         g_stats.detect_latency_max = latency;
     if (g_stats.deadlocks == 1)
         g_stats.first_at_ms = formed - g_start_ms;
-    report_deadlock(s, a, latency);
+    report_deadlock(s, c, latency);
 
     if (!g_recover) {
         log_event(LOG_DEADLOCK, "    kurtarma kapalı: döngüdeki işçiler süre bitene kadar bloke kalacak");
         return;
     }
-    int victim = choose_victim(s, a);
+    int victim = choose_victim(s, c);
     if (victim >= 0 && abort_victim(s, victim)) {
         g_stats.recoveries++;
         log_event(g_stats.deadlocks <= VERBOSE_DEADLOCKS ? LOG_DEADLOCK : LOG_MONITOR,
@@ -358,8 +422,8 @@ static void *monitor_main(void *arg)
     static snapshot_t snaps[2];
     static analysis_t results[2];
     bool contention_active[MAX_BUFFERS] = { false };
-    uint64_t reported_seq[MAX_WORKERS] = { 0 };
-    double reported_since = -1.0;
+    uint64_t long_block_seq[MAX_WORKERS] = { 0 }; /* Raporlanan uzun beklemeler   */
+    uint64_t deadlock_seq[MAX_WORKERS] = { 0 };   /* Raporlanan kilitlenmeler     */
     int cur = 0;
 
     while (!stop_requested()) {
@@ -372,10 +436,12 @@ static void *monitor_main(void *arg)
         deadlock_analyze(&snaps[cur], &results[cur]);
         g_stats.scans++;
         watch_contention(&snaps[cur], contention_active);
-        watch_long_blocks(&snaps[cur], reported_seq);
-        if (results[cur].cycle_len > 0 &&
-            is_confirmed(&snaps[cur], &results[cur], &snaps[prev], &results[prev]))
-            handle_deadlock(&snaps[cur], &results[cur], &reported_since);
+        watch_long_blocks(&snaps[cur], long_block_seq);
+        for (int k = 0; k < results[cur].cycle_count; k++) {
+            const cycle_t *c = &results[cur].cycles[k];
+            if (is_confirmed(&snaps[cur], c, &snaps[prev], &results[prev]))
+                handle_deadlock(&snaps[cur], c, deadlock_seq);
+        }
     }
     return NULL;
 }
