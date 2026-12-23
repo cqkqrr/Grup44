@@ -22,9 +22,10 @@ run stres tests/configs/stres.conf &
 run kilit tests/configs/kilit.conf &
 run dolu tests/configs/dolu_dongu.conf &
 run notepad tests/configs/notepad.conf &
+run cift tests/configs/cift_kilit.conf &
 wait
 
-for t in stres kilit dolu notepad; do
+for t in stres kilit dolu notepad cift; do
     [ "$(cat "$OUT/$t.kod")" = 0 ]
     result "$t: temiz çıkış ve senkronizasyon doğrulaması" $?
 done
@@ -34,6 +35,9 @@ grep -q "KİLİTLENME #2" "$OUT/kilit.txt"
 result "kilit: kilitlenme bulunur, çözülür ve sistem devam eder" $?
 grep -q "KİLİTLENME #1" "$OUT/dolu.txt"
 result "dolu: tampon kapasitesi kaynaklı kilitlenme bulunur" $?
+
+grep -q "Tespit edilen kilitlenme  : 2 " "$OUT/cift.txt"
+result "cift: aynı anda var olan iki bağımsız kilitlenme de birer kez raporlanır" $?
 
 "$APP" yok.conf > /dev/null 2>&1
 [ $? -eq 1 ]

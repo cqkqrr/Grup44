@@ -31,12 +31,22 @@ typedef struct {
     int lock_owner[MAX_BUFFERS];
 } snapshot_t;
 
+/* Bir döngüde en az iki işçi vardır; ayrık döngü sayısı bunu aşamaz. */
+#define MAX_CYCLES (MAX_WORKERS / 2)
+
+/* Tek bir kilitlenme. */
+typedef struct {
+    int workers[MAX_WORKERS];   /* workers[i], workers[i+1]'i bekler        */
+    int len;
+    bool affected[MAX_WORKERS]; /* Döngü dışında olup onu bekleyen işçiler  */
+} cycle_t;
+
 /* Analiz sonucu. */
 typedef struct {
     bool stuck[MAX_WORKERS]; /* Asla ilerleyemeyecek işçiler               */
     int stuck_count;
-    int cycle[MAX_WORKERS];  /* Döngü: cycle[i], cycle[i+1]'i bekler       */
-    int cycle_len;           /* 0 ise döngüsel bekleme yok                 */
+    cycle_t cycles[MAX_CYCLES]; /* Birbirinden bağımsız kilitlenmeler      */
+    int cycle_count;            /* 0 ise döngüsel bekleme yok              */
 } analysis_t;
 
 /* Yan etkisi olmayan saf analiz fonksiyonu (birim testleri bunu çağırır). */
