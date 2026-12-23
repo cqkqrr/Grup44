@@ -32,7 +32,7 @@ OBJ      := $(SRC:src/%.c=build/%.o)
 TEST_OBJ := build/tests/birim_test.o
 DENEYLER := deney1 deney2 deney3 deney4 deney5
 # Deney 3 için karşılaştırma koşuları
-EKDENEY  := deney3_guvenli deney3_kurtarmasiz deney3_tarama10 deney3_tarama200
+EKDENEY  := deney3_guvenli deney3_kurtarmasiz deney3_tarama10 deney3_tarama200 bos_tampon_dayanikliligi
 
 .PHONY: all run test deneyler ekdeneyler clean $(DENEYLER) $(EKDENEY)
 
