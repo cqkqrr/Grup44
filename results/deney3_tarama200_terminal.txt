@@ -1,0 +1,237 @@
+[     1.265 ms] [SİSTEM    ] Yapılandırma: configs/deney3_tarama200.conf | 2 tampon, 9 iş parçacığı, 60 s | kilitleme: nested | kurtarma: açık
+[     1.461 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     1.528 ms] [SİSTEM    ] Üretici P3 başladı: B tamponuna her 10 ms'de bir
+[     1.636 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     1.752 ms] [SİSTEM    ] Üretici P4 başladı: B tamponuna her 10 ms'de bir
+[     1.958 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     2.012 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     2.079 ms] [SİSTEM    ] Tüketici C3 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     2.106 ms] [SİSTEM    ] Tüketici C4 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     2.134 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[   407.064 ms] [KİLİTLENME] *** KİLİTLENME #1 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 393.2 ms)
+[   407.065 ms] [KİLİTLENME]     döngüde: C1 | tuttuğu kilit: A | B kilidini bekliyor
+[   407.066 ms] [KİLİTLENME]     döngüde: C4 | tuttuğu kilit: B | A kilidini bekliyor
+[   407.066 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A kilidini bekliyor
+[   407.067 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[   407.067 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   407.068 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   407.068 ms] [KİLİTLENME]     etkilenen (bloke): C2 | A tamponunda öğe bekliyor
+[   407.069 ms] [KİLİTLENME]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   407.069 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A tamponunda öğe bekliyor
+[   407.070 ms] [KİLİTLENME]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[   811.414 ms] [KİLİTLENME] *** KİLİTLENME #2 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 392.4 ms)
+[   811.424 ms] [KİLİTLENME]     döngüde: C2 | tuttuğu kilit: A | B kilidini bekliyor
+[   811.425 ms] [KİLİTLENME]     döngüde: C4 | tuttuğu kilit: B | A kilidini bekliyor
+[   811.426 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A kilidini bekliyor
+[   811.426 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[   811.427 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   811.427 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   811.427 ms] [KİLİTLENME]     etkilenen (bloke): C1 | A tamponunda öğe bekliyor
+[   811.428 ms] [KİLİTLENME]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   811.428 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A tamponunda öğe bekliyor
+[   811.429 ms] [KİLİTLENME]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[  1214.655 ms] [KİLİTLENME] *** KİLİTLENME #3 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 392.6 ms)
+[  1214.656 ms] [KİLİTLENME]     döngüde: C1 | tuttuğu kilit: A | B kilidini bekliyor
+[  1214.657 ms] [KİLİTLENME]     döngüde: C3 | tuttuğu kilit: B | A kilidini bekliyor
+[  1214.657 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1214.658 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[  1214.658 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[  1214.659 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1214.659 ms] [KİLİTLENME]     etkilenen (bloke): C2 | A kilidini bekliyor
+[  1214.660 ms] [KİLİTLENME]     etkilenen (bloke): C4 | B tamponunda öğe bekliyor
+[  1214.660 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1214.661 ms] [KİLİTLENME]     kurtarma: C3 kurban seçildi, işlemi geri alınıyor
+[  1619.614 ms] [KİLİTLENME] *** KİLİTLENME #4 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 387.2 ms)
+[  2023.514 ms] [KİLİTLENME] *** KİLİTLENME #5 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 385.3 ms)
+[  2429.198 ms] [KİLİTLENME] *** KİLİTLENME #6 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 384.1 ms)
+[  2832.403 ms] [KİLİTLENME] *** KİLİTLENME #7 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 385.6 ms)
+[  3237.300 ms] [KİLİTLENME] *** KİLİTLENME #8 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 382.5 ms)
+[  3641.135 ms] [KİLİTLENME] *** KİLİTLENME #9 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 377.9 ms)
+[  4045.978 ms] [KİLİTLENME] *** KİLİTLENME #10 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 375.1 ms)
+[  4452.132 ms] [KİLİTLENME] *** KİLİTLENME #11 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 379.9 ms)
+[  4856.438 ms] [KİLİTLENME] *** KİLİTLENME #12 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 378.2 ms)
+[  5261.100 ms] [KİLİTLENME] *** KİLİTLENME #13 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 372.9 ms)
+[  5666.255 ms] [KİLİTLENME] *** KİLİTLENME #14 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 376.1 ms)
+[  6070.960 ms] [KİLİTLENME] *** KİLİTLENME #15 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 401.9 ms)
+[  6477.216 ms] [KİLİTLENME] *** KİLİTLENME #16 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 403.3 ms)
+[  6881.724 ms] [KİLİTLENME] *** KİLİTLENME #17 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 399.2 ms)
+[  7287.383 ms] [KİLİTLENME] *** KİLİTLENME #18 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 402.2 ms)
+[  7691.485 ms] [KİLİTLENME] *** KİLİTLENME #19 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 395.7 ms)
+[  8096.445 ms] [KİLİTLENME] *** KİLİTLENME #20 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 399.5 ms)
+[  8499.682 ms] [KİLİTLENME] *** KİLİTLENME #21 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 394.6 ms)
+[  8905.929 ms] [KİLİTLENME] *** KİLİTLENME #22 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 392.7 ms)
+[  9311.973 ms] [KİLİTLENME] *** KİLİTLENME #23 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 394.6 ms)
+[  9715.472 ms] [KİLİTLENME] *** KİLİTLENME #24 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 390.5 ms)
+[ 10120.014 ms] [KİLİTLENME] *** KİLİTLENME #25 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 392.1 ms)
+[ 10525.968 ms] [KİLİTLENME] *** KİLİTLENME #26 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 387.5 ms)
+[ 10929.774 ms] [KİLİTLENME] *** KİLİTLENME #27 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 389.4 ms)
+[ 11333.430 ms] [KİLİTLENME] *** KİLİTLENME #28 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 383.6 ms)
+[ 11747.825 ms] [KİLİTLENME] *** KİLİTLENME #29 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 393.8 ms)
+[ 12152.769 ms] [KİLİTLENME] *** KİLİTLENME #30 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 393.5 ms)
+[ 12558.731 ms] [KİLİTLENME] *** KİLİTLENME #31 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 393.5 ms)
+[ 12964.802 ms] [KİLİTLENME] *** KİLİTLENME #32 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 391.6 ms)
+[ 13369.443 ms] [KİLİTLENME] *** KİLİTLENME #33 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 390.6 ms)
+[ 13773.292 ms] [KİLİTLENME] *** KİLİTLENME #34 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 384.0 ms)
+[ 14178.271 ms] [KİLİTLENME] *** KİLİTLENME #35 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 386.4 ms)
+[ 14583.274 ms] [KİLİTLENME] *** KİLİTLENME #36 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 383.9 ms)
+[ 14987.235 ms] [KİLİTLENME] *** KİLİTLENME #37 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 381.2 ms)
+[ 15394.156 ms] [KİLİTLENME] *** KİLİTLENME #38 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 379.0 ms)
+[ 15802.169 ms] [KİLİTLENME] *** KİLİTLENME #39 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 385.8 ms)
+[ 16206.040 ms] [KİLİTLENME] *** KİLİTLENME #40 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 397.7 ms)
+[ 16611.456 ms] [KİLİTLENME] *** KİLİTLENME #41 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 399.4 ms)
+[ 17017.606 ms] [KİLİTLENME] *** KİLİTLENME #42 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 396.5 ms)
+[ 17421.662 ms] [KİLİTLENME] *** KİLİTLENME #43 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 394.6 ms)
+[ 17856.047 ms] [KİLİTLENME] *** KİLİTLENME #44 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 421.9 ms)
+[ 18261.166 ms] [KİLİTLENME] *** KİLİTLENME #45 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 391.6 ms)
+[ 18666.119 ms] [KİLİTLENME] *** KİLİTLENME #46 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 390.9 ms)
+[ 19071.814 ms] [KİLİTLENME] *** KİLİTLENME #47 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 386.4 ms)
+[ 19478.096 ms] [KİLİTLENME] *** KİLİTLENME #48 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 389.6 ms)
+[ 19884.070 ms] [KİLİTLENME] *** KİLİTLENME #49 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 385.8 ms)
+[ 20287.953 ms] [KİLİTLENME] *** KİLİTLENME #50 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 384.1 ms)
+[ 20692.854 ms] [KİLİTLENME] *** KİLİTLENME #51 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 384.6 ms)
+[ 21097.533 ms] [KİLİTLENME] *** KİLİTLENME #52 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 379.7 ms)
+[ 21503.317 ms] [KİLİTLENME] *** KİLİTLENME #53 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 379.2 ms)
+[ 21922.492 ms] [KİLİTLENME] *** KİLİTLENME #54 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 394.6 ms)
+[ 22328.034 ms] [KİLİTLENME] *** KİLİTLENME #55 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 377.9 ms)
+[ 22734.170 ms] [KİLİTLENME] *** KİLİTLENME #56 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 376.2 ms)
+[ 23138.320 ms] [KİLİTLENME] *** KİLİTLENME #57 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 375.2 ms)
+[ 23544.277 ms] [KİLİTLENME] *** KİLİTLENME #58 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 378.8 ms)
+[ 23950.665 ms] [KİLİTLENME] *** KİLİTLENME #59 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 377.6 ms)
+[ 24356.318 ms] [KİLİTLENME] *** KİLİTLENME #60 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 374.1 ms)
+[ 24761.356 ms] [KİLİTLENME] *** KİLİTLENME #61 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 376.0 ms)
+[ 25167.390 ms] [KİLİTLENME] *** KİLİTLENME #62 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 371.1 ms)
+[ 25577.835 ms] [KİLİTLENME] *** KİLİTLENME #63 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 377.4 ms)
+[ 25981.749 ms] [KİLİTLENME] *** KİLİTLENME #64 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 378.9 ms)
+[ 26392.882 ms] [KİLİTLENME] *** KİLİTLENME #65 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 353.2 ms)
+[ 26796.965 ms] [KİLİTLENME] *** KİLİTLENME #66 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 394.4 ms)
+[ 27201.989 ms] [KİLİTLENME] *** KİLİTLENME #67 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 396.0 ms)
+[ 27607.118 ms] [KİLİTLENME] *** KİLİTLENME #68 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 388.9 ms)
+[ 28015.186 ms] [KİLİTLENME] *** KİLİTLENME #69 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 396.2 ms)
+[ 28419.995 ms] [KİLİTLENME] *** KİLİTLENME #70 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 391.6 ms)
+[ 28824.151 ms] [KİLİTLENME] *** KİLİTLENME #71 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 388.9 ms)
+[ 29229.555 ms] [KİLİTLENME] *** KİLİTLENME #72 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 387.6 ms)
+[ 29634.983 ms] [KİLİTLENME] *** KİLİTLENME #73 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 388.9 ms)
+[ 30041.082 ms] [KİLİTLENME] *** KİLİTLENME #74 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 390.6 ms)
+[ 30446.053 ms] [KİLİTLENME] *** KİLİTLENME #75 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 386.1 ms)
+[ 30851.681 ms] [KİLİTLENME] *** KİLİTLENME #76 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 371.3 ms)
+[ 31256.167 ms] [KİLİTLENME] *** KİLİTLENME #77 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 399.0 ms)
+[ 31661.258 ms] [KİLİTLENME] *** KİLİTLENME #78 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 401.1 ms)
+[ 32066.069 ms] [KİLİTLENME] *** KİLİTLENME #79 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 399.8 ms)
+[ 32469.811 ms] [KİLİTLENME] *** KİLİTLENME #80 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 394.8 ms)
+[ 32877.000 ms] [KİLİTLENME] *** KİLİTLENME #81 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 398.7 ms)
+[ 33282.138 ms] [KİLİTLENME] *** KİLİTLENME #82 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 398.1 ms)
+[ 33687.411 ms] [KİLİTLENME] *** KİLİTLENME #83 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 392.6 ms)
+[ 34093.192 ms] [KİLİTLENME] *** KİLİTLENME #84 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 392.8 ms)
+[ 34511.014 ms] [KİLİTLENME] *** KİLİTLENME #85 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 408.4 ms)
+[ 34922.923 ms] [KİLİTLENME] *** KİLİTLENME #86 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 395.0 ms)
+[ 35328.165 ms] [KİLİTLENME] *** KİLİTLENME #87 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 395.7 ms)
+[ 35738.582 ms] [KİLİTLENME] *** KİLİTLENME #88 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 396.2 ms)
+[ 36141.286 ms] [KİLİTLENME] *** KİLİTLENME #89 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 395.4 ms)
+[ 36546.144 ms] [KİLİTLENME] *** KİLİTLENME #90 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 395.4 ms)
+[ 36950.785 ms] [KİLİTLENME] *** KİLİTLENME #91 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 394.6 ms)
+[ 37356.151 ms] [KİLİTLENME] *** KİLİTLENME #92 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 387.9 ms)
+[ 37759.857 ms] [KİLİTLENME] *** KİLİTLENME #93 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 391.2 ms)
+[ 38168.379 ms] [KİLİTLENME] *** KİLİTLENME #94 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 392.7 ms)
+[ 38574.333 ms] [KİLİTLENME] *** KİLİTLENME #95 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 389.6 ms)
+[ 38979.917 ms] [KİLİTLENME] *** KİLİTLENME #96 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 387.9 ms)
+[ 39385.368 ms] [KİLİTLENME] *** KİLİTLENME #97 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 391.2 ms)
+[ 39790.676 ms] [KİLİTLENME] *** KİLİTLENME #98 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 388.6 ms)
+[ 40196.644 ms] [KİLİTLENME] *** KİLİTLENME #99 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 389.5 ms)
+[ 40617.135 ms] [KİLİTLENME] *** KİLİTLENME #100 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 404.1 ms)
+[ 41021.615 ms] [KİLİTLENME] *** KİLİTLENME #101 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 385.2 ms)
+[ 41428.593 ms] [KİLİTLENME] *** KİLİTLENME #102 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 385.9 ms)
+[ 41840.460 ms] [KİLİTLENME] *** KİLİTLENME #103 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 390.3 ms)
+[ 42244.953 ms] [KİLİTLENME] *** KİLİTLENME #104 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 385.6 ms)
+[ 42651.498 ms] [KİLİTLENME] *** KİLİTLENME #105 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 390.9 ms)
+[ 43058.187 ms] [KİLİTLENME] *** KİLİTLENME #106 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 390.1 ms)
+[ 43473.209 ms] [KİLİTLENME] *** KİLİTLENME #107 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 400.6 ms)
+[ 43886.069 ms] [KİLİTLENME] *** KİLİTLENME #108 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 408.3 ms)
+[ 44290.541 ms] [KİLİTLENME] *** KİLİTLENME #109 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 370.1 ms)
+[ 44699.045 ms] [KİLİTLENME] *** KİLİTLENME #110 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 406.6 ms)
+[ 45103.322 ms] [KİLİTLENME] *** KİLİTLENME #111 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 371.8 ms)
+[ 45510.904 ms] [KİLİTLENME] *** KİLİTLENME #112 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 371.1 ms)
+[ 45916.563 ms] [KİLİTLENME] *** KİLİTLENME #113 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 371.6 ms)
+[ 46323.127 ms] [KİLİTLENME] *** KİLİTLENME #114 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 401.5 ms)
+[ 46729.984 ms] [KİLİTLENME] *** KİLİTLENME #115 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 402.4 ms)
+[ 47139.277 ms] [KİLİTLENME] *** KİLİTLENME #116 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 388.9 ms)
+[ 47558.160 ms] [KİLİTLENME] *** KİLİTLENME #117 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 405.7 ms)
+[ 47963.490 ms] [KİLİTLENME] *** KİLİTLENME #118 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 372.5 ms)
+[ 48369.152 ms] [KİLİTLENME] *** KİLİTLENME #119 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 373.7 ms)
+[ 48790.475 ms] [KİLİTLENME] *** KİLİTLENME #120 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 419.2 ms)
+[ 49197.761 ms] [KİLİTLENME] *** KİLİTLENME #121 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 389.4 ms)
+[ 49601.075 ms] [KİLİTLENME] *** KİLİTLENME #122 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 387.7 ms)
+[ 50005.111 ms] [KİLİTLENME] *** KİLİTLENME #123 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 381.8 ms)
+[ 50421.456 ms] [KİLİTLENME] *** KİLİTLENME #124 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 393.7 ms)
+[ 50836.120 ms] [KİLİTLENME] *** KİLİTLENME #125 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 400.9 ms)
+[ 51239.950 ms] [KİLİTLENME] *** KİLİTLENME #126 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 387.0 ms)
+[ 51648.545 ms] [KİLİTLENME] *** KİLİTLENME #127 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 389.1 ms)
+[ 52055.039 ms] [KİLİTLENME] *** KİLİTLENME #128 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 385.0 ms)
+[ 52460.548 ms] [KİLİTLENME] *** KİLİTLENME #129 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 387.9 ms)
+[ 52868.189 ms] [KİLİTLENME] *** KİLİTLENME #130 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 389.4 ms)
+[ 53270.713 ms] [KİLİTLENME] *** KİLİTLENME #131 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 382.2 ms)
+[ 53677.171 ms] [KİLİTLENME] *** KİLİTLENME #132 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 382.3 ms)
+[ 54082.469 ms] [KİLİTLENME] *** KİLİTLENME #133 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 383.8 ms)
+[ 54489.207 ms] [KİLİTLENME] *** KİLİTLENME #134 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 382.9 ms)
+[ 54897.869 ms] [KİLİTLENME] *** KİLİTLENME #135 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 385.3 ms)
+[ 55303.630 ms] [KİLİTLENME] *** KİLİTLENME #136 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 402.7 ms)
+[ 55709.707 ms] [KİLİTLENME] *** KİLİTLENME #137 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 400.6 ms)
+[ 56114.187 ms] [KİLİTLENME] *** KİLİTLENME #138 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 398.3 ms)
+[ 56528.115 ms] [KİLİTLENME] *** KİLİTLENME #139 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 405.1 ms)
+[ 56953.323 ms] [KİLİTLENME] *** KİLİTLENME #140 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 393.5 ms)
+[ 57360.177 ms] [KİLİTLENME] *** KİLİTLENME #141 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 390.9 ms)
+[ 57768.068 ms] [KİLİTLENME] *** KİLİTLENME #142 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 399.7 ms)
+[ 58172.313 ms] [KİLİTLENME] *** KİLİTLENME #143 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 395.1 ms)
+[ 58578.467 ms] [KİLİTLENME] *** KİLİTLENME #144 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 393.5 ms)
+[ 59010.473 ms] [KİLİTLENME] *** KİLİTLENME #145 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 423.3 ms)
+[ 59418.479 ms] [KİLİTLENME] *** KİLİTLENME #146 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 390.3 ms)
+[ 59821.784 ms] [KİLİTLENME] *** KİLİTLENME #147 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 386.8 ms)
+[ 60056.271 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
+
+==================== SONUÇ ÖZETİ: deney3_tarama200 ====================
+Çalışma süresi            : 60.055 s (4 üretici, 5 tüketici)
+
+--- Verim (throughput) ---
+Üretilen öğe              : 50 (0.83 öğe/s)
+Tüketim işlemi            : 59 (0.98 işlem/s)
+  bunun aktarımı          : 19
+  sistemden çıkan         : 40 (0.67 öğe/s)
+
+--- Bekleme ve bloke olma ---
+Ort. kilit bekleme        : 740.0589 ms / istek
+Ort. semafor bekleme      : 741.446 ms / istek (tampon dolu/boş)
+Öğenin tamponda kalışı    : 8651.773 ms (ortalama)
+Üretici bloke oranı       : %99.72
+Tüketici bloke oranı      : %99.11
+En uzun tek bloke         : 23533.2 ms
+CPU kullanımı             : %0.202 (tek çekirdeğe göre)
+
+--- Kilitlenme ve çekişme ---
+Tespit edilen kilitlenme  : 147 (dakikada 146.87)
+Kurtarma ile çözülen      : 147
+İlk kilitlenme            : 12.5 ms
+Tespit süresi             : ort. 389.7 ms, en fazla 423.3 ms
+Çekişmeli kilit alımı     : 249 / 278 (%89.57)
+Çekişme olayı (2+ bekleyen): 13, aynı kilitte en çok bekleyen: 4
+Uzun süreli bloke (>1 s)  : 174
+İzleyici tarama sayısı    : 294
+
+--- İş parçacıkları ---
+ad      tür       işlem   bloke sayısı   toplam bloke(ms)   en uzun(ms)   geri alma
+P1      üretici      16             30            59848.9        8488.9           0
+P2      üretici      12             16            59893.3       15911.9           0
+P3      üretici      10             16            59904.9       11801.2           0
+P4      üretici      12             17            59895.1       23533.2           0
+C1      tüketici      1             78            59536.4        1252.8          37
+C2      tüketici      0             76            59562.6        1261.4          37
+C3      tüketici      9            100            59445.6        1233.5          36
+C4      tüketici      9            103            59474.0        1224.6          37
+C5      tüketici     40             41            59581.2        7727.8           0
+
+--- Tamponlar ---
+A[5]: en yüksek doluluk 5, bitişte kalan 5, kilit alımı 162, ort. kilit bekleme 865.2861 ms
+B[5]: en yüksek doluluk 5, bitişte kalan 5, kilit alımı 116, ort. kilit bekleme 602.1237 ms
+
+--- Senkronizasyon doğrulaması ---
+Öğe sayısı korunumu : 50 üretilen = 40 çıkan + 0 bırakılan + 10 kalan -> DOĞRU
+Değer toplamı       : giren 118000366, çıkan 118000366 -> DOĞRU
+Karşılıklı dışlama  : 278 kritik bölge girişinde 0 ihlal -> DOĞRU

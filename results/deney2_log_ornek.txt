@@ -1,0 +1,402 @@
+Deney 2 tam olay kaydının ilk 400 satırı (tamamı: make deney2 -> results/log/deney2.log)
+
+[     3.406 ms] [SİSTEM    ] Yapılandırma: configs/deney2.conf | 1 tampon, 20 iş parçacığı, 60 s | kilitleme: safe | kurtarma: açık
+[     3.549 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.842 ms] [SİSTEM    ] Üretici P7 başladı: A tamponuna her 10 ms'de bir
+[     5.993 ms] [SİSTEM    ] Üretici P3 başladı: A tamponuna her 10 ms'de bir
+[     6.052 ms] [SİSTEM    ] Üretici P4 başladı: A tamponuna her 10 ms'de bir
+[     6.248 ms] [SİSTEM    ] Üretici P5 başladı: A tamponuna her 10 ms'de bir
+[     6.321 ms] [SİSTEM    ] Üretici P6 başladı: A tamponuna her 10 ms'de bir
+[     6.492 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     6.550 ms] [SİSTEM    ] Üretici P8 başladı: A tamponuna her 10 ms'de bir
+[     6.569 ms] [SİSTEM    ] Üretici P9 başladı: A tamponuna her 10 ms'de bir
+[     6.596 ms] [SİSTEM    ] Üretici P10 başladı: A tamponuna her 10 ms'de bir
+[     6.627 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.628 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[     6.801 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.802 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[     6.845 ms] [SİSTEM    ] Tüketici C3 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.846 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu boş
+[     6.876 ms] [SİSTEM    ] Tüketici C4 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.877 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu boş
+[     7.172 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.173 ms] [SENKRON   ] İş parçacığı C5 bekliyor: A tamponu boş
+[     7.465 ms] [SİSTEM    ] Tüketici C6 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.467 ms] [SENKRON   ] İş parçacığı C6 bekliyor: A tamponu boş
+[     7.715 ms] [SİSTEM    ] Tüketici C7 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.717 ms] [SENKRON   ] İş parçacığı C7 bekliyor: A tamponu boş
+[     7.832 ms] [SİSTEM    ] Tüketici C8 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.833 ms] [SENKRON   ] İş parçacığı C8 bekliyor: A tamponu boş
+[     7.971 ms] [SİSTEM    ] Tüketici C9 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.972 ms] [SENKRON   ] İş parçacığı C9 bekliyor: A tamponu boş
+[     8.014 ms] [SİSTEM    ] Tüketici C10 başladı: A tamponundan okur, işleme süresi 10 ms
+[     8.015 ms] [SENKRON   ] İş parçacığı C10 bekliyor: A tamponu boş
+[    13.807 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    13.809 ms] [ÜRETİM    ] P1, A tamponuna 1000001 ekledi (doluluk 1/20)
+[    13.810 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    13.820 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    13.821 ms] [TÜKETİM   ] C1, A tamponundan 1000001 aldı (doluluk 0/20)
+[    13.822 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    15.896 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    15.898 ms] [ÜRETİM    ] P7, A tamponuna 7000001 ekledi (doluluk 1/20)
+[    15.898 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    15.908 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    15.908 ms] [TÜKETİM   ] C2, A tamponundan 7000001 aldı (doluluk 0/20)
+[    15.909 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    16.962 ms] [SENKRON   ] İş parçacığı P9, A kilidini aldı
+[    16.963 ms] [ÜRETİM    ] P9, A tamponuna 9000001 ekledi (doluluk 1/20)
+[    16.964 ms] [SENKRON   ] İş parçacığı P9, A kilidini bıraktı
+[    16.996 ms] [SENKRON   ] İş parçacığı P5, A kilidini aldı
+[    17.012 ms] [SENKRON   ] İş parçacığı P10, A kilidini bekliyor
+[    17.014 ms] [SENKRON   ] İş parçacığı P6, A kilidini bekliyor
+[    17.016 ms] [SENKRON   ] İş parçacığı P3, A kilidini bekliyor
+[    17.027 ms] [SENKRON   ] İş parçacığı P4, A kilidini bekliyor
+[    17.031 ms] [ÜRETİM    ] P5, A tamponuna 5000001 ekledi (doluluk 2/20)
+[    17.032 ms] [SENKRON   ] İş parçacığı P5, A kilidini bıraktı
+[    17.036 ms] [SENKRON   ] İş parçacığı P8, A kilidini bekliyor
+[    17.039 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    17.040 ms] [ÜRETİM    ] P10, A tamponuna 10000001 ekledi (doluluk 3/20)
+[    17.040 ms] [SENKRON   ] İş parçacığı P10, A kilidini bıraktı
+[    17.044 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[    17.046 ms] [TÜKETİM   ] C4, A tamponundan 9000001 aldı (doluluk 2/20)
+[    17.046 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[    17.049 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[    17.050 ms] [TÜKETİM   ] C5, A tamponundan 5000001 aldı (doluluk 1/20)
+[    17.050 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[    17.053 ms] [SENKRON   ] İş parçacığı P4, A kilidini aldı
+[    17.053 ms] [ÜRETİM    ] P4, A tamponuna 4000001 ekledi (doluluk 2/20)
+[    17.054 ms] [SENKRON   ] İş parçacığı P4, A kilidini bıraktı
+[    17.058 ms] [SENKRON   ] İş parçacığı P8, A kilidini aldı
+[    17.059 ms] [ÜRETİM    ] P8, A tamponuna 8000001 ekledi (doluluk 3/20)
+[    17.060 ms] [SENKRON   ] İş parçacığı P8, A kilidini bıraktı
+[    17.065 ms] [SENKRON   ] İş parçacığı C6, A kilidini aldı
+[    17.066 ms] [TÜKETİM   ] C6, A tamponundan 10000001 aldı (doluluk 2/20)
+[    17.066 ms] [SENKRON   ] İş parçacığı C6, A kilidini bıraktı
+[    17.071 ms] [SENKRON   ] İş parçacığı C7, A kilidini aldı
+[    17.072 ms] [TÜKETİM   ] C7, A tamponundan 4000001 aldı (doluluk 1/20)
+[    17.072 ms] [SENKRON   ] İş parçacığı C7, A kilidini bıraktı
+[    17.075 ms] [SENKRON   ] İş parçacığı P6, A kilidini aldı
+[    17.075 ms] [ÜRETİM    ] P6, A tamponuna 6000001 ekledi (doluluk 2/20)
+[    17.076 ms] [SENKRON   ] İş parçacığı P6, A kilidini bıraktı
+[    17.082 ms] [SENKRON   ] İş parçacığı P3, A kilidini aldı
+[    17.083 ms] [ÜRETİM    ] P3, A tamponuna 3000001 ekledi (doluluk 3/20)
+[    17.084 ms] [SENKRON   ] İş parçacığı P3, A kilidini bıraktı
+[    17.094 ms] [SENKRON   ] İş parçacığı C9, A kilidini aldı
+[    17.095 ms] [TÜKETİM   ] C9, A tamponundan 8000001 aldı (doluluk 2/20)
+[    17.096 ms] [SENKRON   ] İş parçacığı C9, A kilidini bıraktı
+[    17.099 ms] [SENKRON   ] İş parçacığı C3, A kilidini bekliyor
+[    17.109 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    17.111 ms] [ÜRETİM    ] P2, A tamponuna 2000001 ekledi (doluluk 3/20)
+[    17.111 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    17.124 ms] [SENKRON   ] İş parçacığı C10, A kilidini aldı
+[    17.125 ms] [TÜKETİM   ] C10, A tamponundan 6000001 aldı (doluluk 2/20)
+[    17.126 ms] [SENKRON   ] İş parçacığı C10, A kilidini bıraktı
+[    17.127 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[    17.128 ms] [TÜKETİM   ] C3, A tamponundan 3000001 aldı (doluluk 1/20)
+[    17.128 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[    17.191 ms] [SENKRON   ] İş parçacığı C8, A kilidini aldı
+[    17.193 ms] [TÜKETİM   ] C8, A tamponundan 2000001 aldı (doluluk 0/20)
+[    17.194 ms] [SENKRON   ] İş parçacığı C8, A kilidini bıraktı
+[    24.827 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[    24.901 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    24.903 ms] [ÜRETİM    ] P1, A tamponuna 1000002 ekledi (doluluk 1/20)
+[    24.904 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    24.913 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    24.914 ms] [TÜKETİM   ] C1, A tamponundan 1000002 aldı (doluluk 0/20)
+[    24.915 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    26.875 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    26.879 ms] [ÜRETİM    ] P7, A tamponuna 7000002 ekledi (doluluk 1/20)
+[    26.879 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    26.976 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    26.978 ms] [TÜKETİM   ] C2, A tamponundan 7000002 aldı (doluluk 0/20)
+[    26.979 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    28.106 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    28.109 ms] [ÜRETİM    ] P10, A tamponuna 10000002 ekledi (doluluk 1/20)
+[    28.110 ms] [SENKRON   ] İş parçacığı P10, A kilidini bıraktı
+[    28.114 ms] [SENKRON   ] İş parçacığı P9, A kilidini aldı
+[    28.116 ms] [ÜRETİM    ] P9, A tamponuna 9000002 ekledi (doluluk 2/20)
+[    28.116 ms] [SENKRON   ] İş parçacığı P9, A kilidini bıraktı
+[    28.133 ms] [SENKRON   ] İş parçacığı P8, A kilidini aldı
+[    28.134 ms] [SENKRON   ] İş parçacığı P4, A kilidini bekliyor
+[    28.135 ms] [ÜRETİM    ] P8, A tamponuna 8000002 ekledi (doluluk 3/20)
+[    28.136 ms] [SENKRON   ] İş parçacığı P8, A kilidini bıraktı
+[    28.142 ms] [SENKRON   ] İş parçacığı P5, A kilidini aldı
+[    28.143 ms] [ÜRETİM    ] P5, A tamponuna 5000002 ekledi (doluluk 4/20)
+[    28.143 ms] [SENKRON   ] İş parçacığı P5, A kilidini bıraktı
+[    28.156 ms] [SENKRON   ] İş parçacığı P4, A kilidini aldı
+[    28.157 ms] [ÜRETİM    ] P4, A tamponuna 4000002 ekledi (doluluk 5/20)
+[    28.157 ms] [SENKRON   ] İş parçacığı P4, A kilidini bıraktı
+[    28.163 ms] [SENKRON   ] İş parçacığı C6, A kilidini aldı
+[    28.165 ms] [TÜKETİM   ] C6, A tamponundan 10000002 aldı (doluluk 4/20)
+[    28.166 ms] [SENKRON   ] İş parçacığı C6, A kilidini bıraktı
+[    28.235 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[    28.241 ms] [TÜKETİM   ] C4, A tamponundan 9000002 aldı (doluluk 3/20)
+[    28.242 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[    28.243 ms] [SENKRON   ] İş parçacığı C5, A kilidini bekliyor
+[    28.244 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[    28.245 ms] [TÜKETİM   ] C5, A tamponundan 8000002 aldı (doluluk 2/20)
+[    28.245 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[    28.288 ms] [SENKRON   ] İş parçacığı P6, A kilidini aldı
+[    28.291 ms] [SENKRON   ] İş parçacığı C9 bekliyor: A tamponu boş
+[    28.300 ms] [ÜRETİM    ] P6, A tamponuna 6000002 ekledi (doluluk 3/20)
+[    28.303 ms] [SENKRON   ] İş parçacığı P6, A kilidini bıraktı
+[    28.309 ms] [SENKRON   ] İş parçacığı P3, A kilidini bekliyor
+[    28.311 ms] [SENKRON   ] İş parçacığı P3, A kilidini aldı
+[    28.312 ms] [ÜRETİM    ] P3, A tamponuna 3000002 ekledi (doluluk 4/20)
+[    28.312 ms] [SENKRON   ] İş parçacığı P3, A kilidini bıraktı
+[    28.314 ms] [SENKRON   ] İş parçacığı C9, A kilidini aldı
+[    28.315 ms] [TÜKETİM   ] C9, A tamponundan 5000002 aldı (doluluk 3/20)
+[    28.315 ms] [SENKRON   ] İş parçacığı C9, A kilidini bıraktı
+[    28.345 ms] [SENKRON   ] İş parçacığı C8, A kilidini bekliyor
+[    28.363 ms] [SENKRON   ] İş parçacığı C8, A kilidini aldı
+[    28.365 ms] [TÜKETİM   ] C8, A tamponundan 4000002 aldı (doluluk 2/20)
+[    28.365 ms] [SENKRON   ] İş parçacığı C10 bekliyor: A tamponu boş
+[    28.368 ms] [SENKRON   ] İş parçacığı C10, A kilidini bekliyor
+[    28.369 ms] [SENKRON   ] İş parçacığı P2, A kilidini bekliyor
+[    28.374 ms] [SENKRON   ] İş parçacığı C7, A kilidini bekliyor
+[    28.382 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu boş
+[    28.466 ms] [SENKRON   ] İş parçacığı C8, A kilidini bıraktı
+[    28.476 ms] [SENKRON   ] İş parçacığı C10, A kilidini aldı
+[    28.477 ms] [TÜKETİM   ] C10, A tamponundan 6000002 aldı (doluluk 1/20)
+[    28.477 ms] [SENKRON   ] İş parçacığı C10, A kilidini bıraktı
+[    28.537 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    28.539 ms] [ÜRETİM    ] P2, A tamponuna 2000002 ekledi (doluluk 2/20)
+[    28.542 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    28.570 ms] [SENKRON   ] İş parçacığı C7, A kilidini aldı
+[    28.571 ms] [TÜKETİM   ] C7, A tamponundan 3000002 aldı (doluluk 1/20)
+[    28.571 ms] [SENKRON   ] İş parçacığı C7, A kilidini bıraktı
+[    28.627 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[    28.630 ms] [TÜKETİM   ] C3, A tamponundan 2000002 aldı (doluluk 0/20)
+[    28.630 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[    35.090 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    35.091 ms] [ÜRETİM    ] P1, A tamponuna 1000003 ekledi (doluluk 1/20)
+[    35.092 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[    35.099 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    35.105 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    35.106 ms] [TÜKETİM   ] C1, A tamponundan 1000003 aldı (doluluk 0/20)
+[    35.107 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    37.772 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    37.773 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[    37.776 ms] [ÜRETİM    ] P7, A tamponuna 7000003 ekledi (doluluk 1/20)
+[    37.777 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    37.782 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    37.783 ms] [TÜKETİM   ] C2, A tamponundan 7000003 aldı (doluluk 0/20)
+[    37.784 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    38.745 ms] [SENKRON   ] İş parçacığı C7 bekliyor: A tamponu boş
+[    38.748 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu boş
+[    38.749 ms] [SENKRON   ] İş parçacığı C6 bekliyor: A tamponu boş
+[    38.753 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    38.754 ms] [SENKRON   ] İş parçacığı P9, A kilidini bekliyor
+[    38.757 ms] [ÜRETİM    ] P10, A tamponuna 10000003 ekledi (doluluk 1/20)
+[    38.758 ms] [SENKRON   ] İş parçacığı P10, A kilidini bıraktı
+[    38.761 ms] [SENKRON   ] İş parçacığı P9, A kilidini aldı
+[    38.762 ms] [ÜRETİM    ] P9, A tamponuna 9000003 ekledi (doluluk 2/20)
+[    38.764 ms] [SENKRON   ] İş parçacığı P9, A kilidini bıraktı
+[    38.765 ms] [SENKRON   ] İş parçacığı C7, A kilidini bekliyor
+[    38.766 ms] [SENKRON   ] İş parçacığı C7, A kilidini aldı
+[    38.767 ms] [TÜKETİM   ] C7, A tamponundan 10000003 aldı (doluluk 1/20)
+[    38.768 ms] [SENKRON   ] İş parçacığı C7, A kilidini bıraktı
+[    38.770 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[    38.771 ms] [TÜKETİM   ] C3, A tamponundan 9000003 aldı (doluluk 0/20)
+[    38.771 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[    38.774 ms] [SENKRON   ] İş parçacığı P4, A kilidini aldı
+[    38.775 ms] [ÜRETİM    ] P4, A tamponuna 4000003 ekledi (doluluk 1/20)
+[    38.776 ms] [SENKRON   ] İş parçacığı P4, A kilidini bıraktı
+[    38.778 ms] [SENKRON   ] İş parçacığı P5, A kilidini aldı
+[    38.779 ms] [SENKRON   ] İş parçacığı C6, A kilidini bekliyor
+[    38.780 ms] [ÜRETİM    ] P5, A tamponuna 5000003 ekledi (doluluk 2/20)
+[    38.780 ms] [SENKRON   ] İş parçacığı P5, A kilidini bıraktı
+[    38.783 ms] [SENKRON   ] İş parçacığı P8, A kilidini aldı
+[    38.783 ms] [ÜRETİM    ] P8, A tamponuna 8000003 ekledi (doluluk 3/20)
+[    38.784 ms] [SENKRON   ] İş parçacığı P8, A kilidini bıraktı
+[    38.788 ms] [SENKRON   ] İş parçacığı C6, A kilidini aldı
+[    38.789 ms] [TÜKETİM   ] C6, A tamponundan 4000003 aldı (doluluk 2/20)
+[    38.790 ms] [SENKRON   ] İş parçacığı C6, A kilidini bıraktı
+[    38.881 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    38.887 ms] [ÜRETİM    ] P2, A tamponuna 2000003 ekledi (doluluk 3/20)
+[    38.888 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    38.891 ms] [SENKRON   ] İş parçacığı C10, A kilidini bekliyor
+[    38.896 ms] [SENKRON   ] İş parçacığı C10, A kilidini aldı
+[    38.897 ms] [TÜKETİM   ] C10, A tamponundan 5000003 aldı (doluluk 2/20)
+[    38.897 ms] [SENKRON   ] İş parçacığı C10, A kilidini bıraktı
+[    38.899 ms] [SENKRON   ] İş parçacığı C8, A kilidini bekliyor
+[    38.902 ms] [SENKRON   ] İş parçacığı C8, A kilidini aldı
+[    38.903 ms] [TÜKETİM   ] C8, A tamponundan 8000003 aldı (doluluk 1/20)
+[    38.903 ms] [SENKRON   ] İş parçacığı C8, A kilidini bıraktı
+[    38.904 ms] [SENKRON   ] İş parçacığı C9 bekliyor: A tamponu boş
+[    38.906 ms] [SENKRON   ] İş parçacığı C9, A kilidini aldı
+[    38.906 ms] [TÜKETİM   ] C9, A tamponundan 2000003 aldı (doluluk 0/20)
+[    38.907 ms] [SENKRON   ] İş parçacığı C9, A kilidini bıraktı
+[    38.936 ms] [SENKRON   ] İş parçacığı P3, A kilidini aldı
+[    38.945 ms] [ÜRETİM    ] P3, A tamponuna 3000003 ekledi (doluluk 1/20)
+[    38.947 ms] [SENKRON   ] İş parçacığı P3, A kilidini bıraktı
+[    38.951 ms] [SENKRON   ] İş parçacığı P6, A kilidini bekliyor
+[    38.952 ms] [SENKRON   ] İş parçacığı P6, A kilidini aldı
+[    38.953 ms] [ÜRETİM    ] P6, A tamponuna 6000003 ekledi (doluluk 2/20)
+[    38.955 ms] [SENKRON   ] İş parçacığı P6, A kilidini bıraktı
+[    38.957 ms] [SENKRON   ] İş parçacığı C5 bekliyor: A tamponu boş
+[    38.961 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[    38.961 ms] [TÜKETİM   ] C5, A tamponundan 3000003 aldı (doluluk 1/20)
+[    38.962 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[    39.030 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu boş
+[    39.034 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[    39.035 ms] [TÜKETİM   ] C4, A tamponundan 6000003 aldı (doluluk 0/20)
+[    39.036 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[    45.975 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    45.994 ms] [ÜRETİM    ] P1, A tamponuna 1000004 ekledi (doluluk 1/20)
+[    45.996 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    45.998 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[    46.002 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    46.004 ms] [TÜKETİM   ] C1, A tamponundan 1000004 aldı (doluluk 0/20)
+[    46.005 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    47.804 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    47.805 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[    47.812 ms] [ÜRETİM    ] P7, A tamponuna 7000004 ekledi (doluluk 1/20)
+[    47.813 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    47.927 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    47.929 ms] [TÜKETİM   ] C2, A tamponundan 7000004 aldı (doluluk 0/20)
+[    47.930 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    48.806 ms] [SENKRON   ] İş parçacığı P8, A kilidini aldı
+[    48.807 ms] [ÜRETİM    ] P8, A tamponuna 8000004 ekledi (doluluk 1/20)
+[    48.808 ms] [SENKRON   ] İş parçacığı P8, A kilidini bıraktı
+[    48.809 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    48.810 ms] [ÜRETİM    ] P10, A tamponuna 10000004 ekledi (doluluk 2/20)
+[    48.810 ms] [SENKRON   ] İş parçacığı P10, A kilidini bıraktı
+[    48.870 ms] [SENKRON   ] İş parçacığı P4, A kilidini aldı
+[    48.872 ms] [ÜRETİM    ] P4, A tamponuna 4000004 ekledi (doluluk 3/20)
+[    48.873 ms] [SENKRON   ] İş parçacığı P4, A kilidini bıraktı
+[    48.952 ms] [SENKRON   ] İş parçacığı P5, A kilidini aldı
+[    48.954 ms] [ÜRETİM    ] P5, A tamponuna 5000004 ekledi (doluluk 4/20)
+[    48.955 ms] [SENKRON   ] İş parçacığı P5, A kilidini bıraktı
+[    48.969 ms] [SENKRON   ] İş parçacığı P9, A kilidini aldı
+[    48.978 ms] [ÜRETİM    ] P9, A tamponuna 9000004 ekledi (doluluk 5/20)
+[    48.979 ms] [SENKRON   ] İş parçacığı P9, A kilidini bıraktı
+[    49.061 ms] [SENKRON   ] İş parçacığı C7, A kilidini bekliyor
+[    49.068 ms] [SENKRON   ] İş parçacığı C7, A kilidini aldı
+[    49.069 ms] [TÜKETİM   ] C7, A tamponundan 8000004 aldı (doluluk 4/20)
+[    49.070 ms] [SENKRON   ] İş parçacığı C7, A kilidini bıraktı
+[    49.071 ms] [SENKRON   ] İş parçacığı C3, A kilidini bekliyor
+[    49.073 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[    49.074 ms] [TÜKETİM   ] C3, A tamponundan 10000004 aldı (doluluk 3/20)
+[    49.074 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[    49.804 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[    49.806 ms] [TÜKETİM   ] C5, A tamponundan 4000004 aldı (doluluk 2/20)
+[    49.806 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[    49.807 ms] [SENKRON   ] İş parçacığı C8, A kilidini bekliyor
+[    49.809 ms] [SENKRON   ] İş parçacığı C8, A kilidini aldı
+[    49.809 ms] [TÜKETİM   ] C8, A tamponundan 5000004 aldı (doluluk 1/20)
+[    49.810 ms] [SENKRON   ] İş parçacığı C8, A kilidini bıraktı
+[    49.810 ms] [SENKRON   ] İş parçacığı C6, A kilidini bekliyor
+[    49.812 ms] [SENKRON   ] İş parçacığı C6, A kilidini aldı
+[    49.812 ms] [TÜKETİM   ] C6, A tamponundan 9000004 aldı (doluluk 0/20)
+[    49.814 ms] [SENKRON   ] İş parçacığı C6, A kilidini bıraktı
+[    49.815 ms] [SENKRON   ] İş parçacığı P2, A kilidini bekliyor
+[    49.816 ms] [SENKRON   ] İş parçacığı C10 bekliyor: A tamponu boş
+[    49.818 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    49.818 ms] [ÜRETİM    ] P2, A tamponuna 2000004 ekledi (doluluk 1/20)
+[    49.820 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    49.822 ms] [SENKRON   ] İş parçacığı C9 bekliyor: A tamponu boş
+[    49.823 ms] [SENKRON   ] İş parçacığı C10, A kilidini aldı
+[    49.824 ms] [TÜKETİM   ] C10, A tamponundan 2000004 aldı (doluluk 0/20)
+[    49.824 ms] [SENKRON   ] İş parçacığı C10, A kilidini bıraktı
+[    49.825 ms] [SENKRON   ] İş parçacığı P3, A kilidini aldı
+[    49.826 ms] [ÜRETİM    ] P3, A tamponuna 3000004 ekledi (doluluk 1/20)
+[    49.826 ms] [SENKRON   ] İş parçacığı P3, A kilidini bıraktı
+[    49.832 ms] [SENKRON   ] İş parçacığı C9, A kilidini aldı
+[    49.834 ms] [TÜKETİM   ] C9, A tamponundan 3000004 aldı (doluluk 0/20)
+[    49.834 ms] [SENKRON   ] İş parçacığı C9, A kilidini bıraktı
+[    50.000 ms] [SENKRON   ] İş parçacığı P6, A kilidini aldı
+[    50.008 ms] [ÜRETİM    ] P6, A tamponuna 6000004 ekledi (doluluk 1/20)
+[    50.011 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu boş
+[    50.081 ms] [SENKRON   ] İş parçacığı P6, A kilidini bıraktı
+[    50.090 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[    50.091 ms] [TÜKETİM   ] C4, A tamponundan 6000004 aldı (doluluk 0/20)
+[    50.091 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[    56.294 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[    56.303 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    56.306 ms] [ÜRETİM    ] P1, A tamponuna 1000005 ekledi (doluluk 1/20)
+[    56.307 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    56.315 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    56.316 ms] [TÜKETİM   ] C1, A tamponundan 1000005 aldı (doluluk 0/20)
+[    56.317 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    58.135 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[    58.137 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    58.139 ms] [ÜRETİM    ] P7, A tamponuna 7000005 ekledi (doluluk 1/20)
+[    58.139 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    58.145 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    58.146 ms] [TÜKETİM   ] C2, A tamponundan 7000005 aldı (doluluk 0/20)
+[    58.146 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    59.171 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu boş
+[    59.174 ms] [SENKRON   ] İş parçacığı C7 bekliyor: A tamponu boş
+[    59.197 ms] [SENKRON   ] İş parçacığı P9, A kilidini aldı
+[    59.198 ms] [ÜRETİM    ] P9, A tamponuna 9000005 ekledi (doluluk 1/20)
+[    59.198 ms] [SENKRON   ] İş parçacığı P9, A kilidini bıraktı
+[    59.243 ms] [SENKRON   ] İş parçacığı P5, A kilidini aldı
+[    59.244 ms] [ÜRETİM    ] P5, A tamponuna 5000005 ekledi (doluluk 2/20)
+[    59.244 ms] [SENKRON   ] İş parçacığı P5, A kilidini bıraktı
+[    59.249 ms] [SENKRON   ] İş parçacığı P4, A kilidini aldı
+[    59.251 ms] [ÜRETİM    ] P4, A tamponuna 4000005 ekledi (doluluk 3/20)
+[    59.251 ms] [SENKRON   ] İş parçacığı P4, A kilidini bıraktı
+[    59.255 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    59.256 ms] [SENKRON   ] İş parçacığı P8, A kilidini bekliyor
+[    59.257 ms] [ÜRETİM    ] P10, A tamponuna 10000005 ekledi (doluluk 4/20)
+[    59.258 ms] [SENKRON   ] İş parçacığı P10, A kilidini bıraktı
+[    59.260 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[    59.260 ms] [TÜKETİM   ] C3, A tamponundan 9000005 aldı (doluluk 3/20)
+[    59.261 ms] [SENKRON   ] İş parçacığı C7, A kilidini bekliyor
+[    59.265 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[    59.269 ms] [SENKRON   ] İş parçacığı C7, A kilidini aldı
+[    59.270 ms] [TÜKETİM   ] C7, A tamponundan 5000005 aldı (doluluk 2/20)
+[    59.270 ms] [SENKRON   ] İş parçacığı C7, A kilidini bıraktı
+[    59.273 ms] [SENKRON   ] İş parçacığı P8, A kilidini aldı
+[    59.276 ms] [ÜRETİM    ] P8, A tamponuna 8000005 ekledi (doluluk 3/20)
+[    59.277 ms] [SENKRON   ] İş parçacığı P8, A kilidini bıraktı
+[    60.145 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[    60.146 ms] [TÜKETİM   ] C4, A tamponundan 4000005 aldı (doluluk 2/20)
+[    60.147 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[    60.154 ms] [SENKRON   ] İş parçacığı P3, A kilidini aldı
+[    60.155 ms] [ÜRETİM    ] P3, A tamponuna 3000005 ekledi (doluluk 3/20)
+[    60.156 ms] [SENKRON   ] İş parçacığı P3, A kilidini bıraktı
+[    60.159 ms] [SENKRON   ] İş parçacığı C10, A kilidini aldı
+[    60.160 ms] [TÜKETİM   ] C10, A tamponundan 10000005 aldı (doluluk 2/20)
+[    60.162 ms] [SENKRON   ] İş parçacığı C6, A kilidini bekliyor
+[    60.162 ms] [SENKRON   ] İş parçacığı C10, A kilidini bıraktı
+[    60.164 ms] [SENKRON   ] İş parçacığı C8, A kilidini aldı
+[    60.165 ms] [TÜKETİM   ] C8, A tamponundan 8000005 aldı (doluluk 1/20)
+[    60.165 ms] [SENKRON   ] İş parçacığı C8, A kilidini bıraktı
+[    60.166 ms] [SENKRON   ] İş parçacığı C5 bekliyor: A tamponu boş
+[    60.167 ms] [SENKRON   ] İş parçacığı P2, A kilidini bekliyor
+[    60.168 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    60.168 ms] [ÜRETİM    ] P2, A tamponuna 2000005 ekledi (doluluk 2/20)
+[    60.169 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    60.172 ms] [SENKRON   ] İş parçacığı C6, A kilidini aldı
+[    60.173 ms] [TÜKETİM   ] C6, A tamponundan 3000005 aldı (doluluk 1/20)
+[    60.173 ms] [SENKRON   ] İş parçacığı C6, A kilidini bıraktı
+[    60.174 ms] [SENKRON   ] İş parçacığı C5, A kilidini bekliyor
+[    60.175 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[    60.175 ms] [TÜKETİM   ] C5, A tamponundan 2000005 aldı (doluluk 0/20)
+[    60.176 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[    60.183 ms] [SENKRON   ] İş parçacığı C9 bekliyor: A tamponu boş
+[    60.240 ms] [SENKRON   ] İş parçacığı P6, A kilidini aldı
+[    60.242 ms] [ÜRETİM    ] P6, A tamponuna 6000005 ekledi (doluluk 1/20)
+[    60.243 ms] [SENKRON   ] İş parçacığı P6, A kilidini bıraktı
+[    60.251 ms] [SENKRON   ] İş parçacığı C9, A kilidini aldı
+[    60.252 ms] [TÜKETİM   ] C9, A tamponundan 6000005 aldı (doluluk 0/20)
+[    60.252 ms] [SENKRON   ] İş parçacığı C9, A kilidini bıraktı
+[    66.644 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    66.645 ms] [ÜRETİM    ] P1, A tamponuna 1000006 ekledi (doluluk 1/20)
+[    66.646 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    66.770 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[    66.772 ms] [TÜKETİM   ] C1, A tamponundan 1000006 aldı (doluluk 0/20)
+[    66.772 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[    68.640 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[    68.741 ms] [SENKRON   ] İş parçacığı P7, A kilidini aldı
+[    68.743 ms] [ÜRETİM    ] P7, A tamponuna 7000006 ekledi (doluluk 1/20)
+[    68.744 ms] [SENKRON   ] İş parçacığı P7, A kilidini bıraktı
+[    68.751 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    68.752 ms] [TÜKETİM   ] C2, A tamponundan 7000006 aldı (doluluk 0/20)
+[    68.752 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[    69.643 ms] [SENKRON   ] İş parçacığı C7 bekliyor: A tamponu boş
+[    69.645 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu boş
+[    69.652 ms] [SENKRON   ] İş parçacığı P10, A kilidini aldı
+[    69.653 ms] [ÜRETİM    ] P10, A tamponuna 10000006 ekledi (doluluk 1/20)

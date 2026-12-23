@@ -1,0 +1,57 @@
+[     4.912 ms] [SİSTEM    ] Yapılandırma: configs/deney3_guvenli.conf | 2 tampon, 9 iş parçacığı, 60 s | kilitleme: safe | kurtarma: açık
+[     5.703 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.728 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     5.837 ms] [SİSTEM    ] Üretici P3 başladı: B tamponuna her 10 ms'de bir
+[     5.928 ms] [SİSTEM    ] Üretici P4 başladı: B tamponuna her 10 ms'de bir
+[     5.981 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.016 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.047 ms] [SİSTEM    ] Tüketici C3 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.232 ms] [SİSTEM    ] Tüketici C4 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.274 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[ 60026.718 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
+
+==================== SONUÇ ÖZETİ: deney3_guvenli ====================
+Çalışma süresi            : 60.022 s (4 üretici, 5 tüketici)
+
+--- Verim (throughput) ---
+Üretilen öğe              : 5628 (93.77 öğe/s)
+Tüketim işlemi            : 9780 (162.94 işlem/s)
+  bunun aktarımı          : 4162
+  sistemden çıkan         : 5614 (93.53 öğe/s)
+
+--- Bekleme ve bloke olma ---
+Ort. kilit bekleme        : 0.0001 ms / istek
+Ort. semafor bekleme      : 19.174 ms / istek (tampon dolu/boş)
+Öğenin tamponda kalışı    : 61.254 ms (ortalama)
+Üretici bloke oranı       : %74.89
+Tüketici bloke oranı      : %65.17
+En uzun tek bloke         : 1523.8 ms
+CPU kullanımı             : %0.394 (tek çekirdeğe göre)
+
+--- Kilitlenme ve çekişme ---
+Tespit edilen kilitlenme  : 0 (dakikada 0.00)
+Çekişmeli kilit alımı     : 15 / 19570 (%0.08)
+Çekişme olayı (2+ bekleyen): 0, aynı kilitte en çok bekleyen: 0
+Uzun süreli bloke (>1 s)  : 1
+İzleyici tarama sayısı    : 1177
+
+--- İş parçacıkları ---
+ad      tür       işlem   bloke sayısı   toplam bloke(ms)   en uzun(ms)   geri alma
+P1      üretici    2044           2042            38194.0         199.7           0
+P2      üretici    2061           2058            37922.7         220.8           0
+P3      üretici     766            763            51809.6         947.7           0
+P4      üretici     757            756            51879.5        1523.8           0
+C1      tüketici    651            653            53089.2         951.4           0
+C2      tüketici    674            676            52788.3         694.3           0
+C3      tüketici   1380           1382            45327.7         265.2           0
+C4      tüketici   1461           1461            44341.0         262.4           0
+C5      tüketici   5614              2               23.2          21.7           0
+
+--- Tamponlar ---
+A[5]: en yüksek doluluk 5, bitişte kalan 5, kilit alımı 13883, ort. kilit bekleme 0.0001 ms
+B[5]: en yüksek doluluk 5, bitişte kalan 5, kilit alımı 5687, ort. kilit bekleme 0.0001 ms
+
+--- Senkronizasyon doğrulaması ---
+Öğe sayısı korunumu : 5628 üretilen = 5614 çıkan + 4 bırakılan + 10 kalan -> DOĞRU
+Değer toplamı       : giren 11496799707, çıkan 11496799707 -> DOĞRU
+Karşılıklı dışlama  : 19570 kritik bölge girişinde 0 ihlal -> DOĞRU

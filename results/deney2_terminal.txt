@@ -1,0 +1,78 @@
+[     3.406 ms] [SİSTEM    ] Yapılandırma: configs/deney2.conf | 1 tampon, 20 iş parçacığı, 60 s | kilitleme: safe | kurtarma: açık
+[     3.549 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.842 ms] [SİSTEM    ] Üretici P7 başladı: A tamponuna her 10 ms'de bir
+[     5.993 ms] [SİSTEM    ] Üretici P3 başladı: A tamponuna her 10 ms'de bir
+[     6.052 ms] [SİSTEM    ] Üretici P4 başladı: A tamponuna her 10 ms'de bir
+[     6.248 ms] [SİSTEM    ] Üretici P5 başladı: A tamponuna her 10 ms'de bir
+[     6.321 ms] [SİSTEM    ] Üretici P6 başladı: A tamponuna her 10 ms'de bir
+[     6.492 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     6.550 ms] [SİSTEM    ] Üretici P8 başladı: A tamponuna her 10 ms'de bir
+[     6.569 ms] [SİSTEM    ] Üretici P9 başladı: A tamponuna her 10 ms'de bir
+[     6.596 ms] [SİSTEM    ] Üretici P10 başladı: A tamponuna her 10 ms'de bir
+[     6.627 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.801 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.845 ms] [SİSTEM    ] Tüketici C3 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.876 ms] [SİSTEM    ] Tüketici C4 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.172 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.465 ms] [SİSTEM    ] Tüketici C6 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.715 ms] [SİSTEM    ] Tüketici C7 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.832 ms] [SİSTEM    ] Tüketici C8 başladı: A tamponundan okur, işleme süresi 10 ms
+[     7.971 ms] [SİSTEM    ] Tüketici C9 başladı: A tamponundan okur, işleme süresi 10 ms
+[     8.014 ms] [SİSTEM    ] Tüketici C10 başladı: A tamponundan okur, işleme süresi 10 ms
+[ 60024.338 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
+
+==================== SONUÇ ÖZETİ: deney2 ====================
+Çalışma süresi            : 60.003 s (10 üretici, 10 tüketici)
+
+--- Verim (throughput) ---
+Üretilen öğe              : 55807 (930.06 öğe/s)
+Tüketim işlemi            : 55787 (929.73 işlem/s)
+  bunun aktarımı          : 0
+  sistemden çıkan         : 55787 (929.73 öğe/s)
+
+--- Bekleme ve bloke olma ---
+Ort. kilit bekleme        : 0.0088 ms / istek
+Ort. semafor bekleme      : 0.031 ms / istek (tampon dolu/boş)
+Öğenin tamponda kalışı    : 17.260 ms (ortalama)
+Üretici bloke oranı       : %0.63
+Tüketici bloke oranı      : %0.12
+En uzun tek bloke         : 11.0 ms
+CPU kullanımı             : %1.318 (tek çekirdeğe göre)
+
+--- Kilitlenme ve çekişme ---
+Tespit edilen kilitlenme  : 0 (dakikada 0.00)
+Çekişmeli kilit alımı     : 19885 / 111594 (%17.82)
+Çekişme olayı (2+ bekleyen): 24, aynı kilitte en çok bekleyen: 11
+Uzun süreli bloke (>1 s)  : 0
+İzleyici tarama sayısı    : 1178
+
+--- İş parçacıkları ---
+ad      tür       işlem   bloke sayısı   toplam bloke(ms)   en uzun(ms)   geri alma
+P1      üretici    5583           2654              335.9           9.1           0
+P2      üretici    5574           2770              398.6           8.2           0
+P3      üretici    5581           2644              389.8          10.5           0
+P4      üretici    5581           2679              407.5           7.9           0
+P5      üretici    5581           2807              344.6           8.9           0
+P6      üretici    5576           2797              399.0           8.4           0
+P7      üretici    5585           2687              347.7          10.5           0
+P8      üretici    5586           2720              362.6           7.8           0
+P9      üretici    5577           2548              414.6          10.5           0
+P10     üretici    5583           2564              368.8          10.5           0
+C1      tüketici   5610           1158               74.2           7.2           0
+C2      tüketici   5530           1091               63.4           9.1           0
+C3      tüketici   5529           1062               85.9          11.0           0
+C4      tüketici   5608           1141               79.1          10.2           0
+C5      tüketici   5607           1126               72.0           9.9           0
+C6      tüketici   5612           1041               62.7           9.6           0
+C7      tüketici   5610           1118               83.7           9.4           0
+C8      tüketici   5606           1139               70.0           9.4           0
+C9      tüketici   5531           1027               71.8           9.1           0
+C10     tüketici   5544           1031               61.5           9.1           0
+
+--- Tamponlar ---
+A[20]: en yüksek doluluk 20, bitişte kalan 20, kilit alımı 111594, ort. kilit bekleme 0.0088 ms
+
+--- Senkronizasyon doğrulaması ---
+Öğe sayısı korunumu : 55807 üretilen = 55787 çıkan + 0 bırakılan + 20 kalan -> DOĞRU
+Değer toplamı       : giren 307120749035, çıkan 307120749035 -> DOĞRU
+Karşılıklı dışlama  : 111594 kritik bölge girişinde 0 ihlal -> DOĞRU

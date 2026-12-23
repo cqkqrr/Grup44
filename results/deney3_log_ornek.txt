@@ -1,0 +1,402 @@
+Deney 3 tam olay kaydının ilk 400 satırı (tamamı: make deney3 -> results/log/deney3.log)
+
+[     3.994 ms] [SİSTEM    ] Yapılandırma: configs/deney3.conf | 2 tampon, 9 iş parçacığı, 60 s | kilitleme: nested | kurtarma: açık
+[     5.873 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.937 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     6.010 ms] [SİSTEM    ] Üretici P3 başladı: B tamponuna her 10 ms'de bir
+[     6.095 ms] [SİSTEM    ] Üretici P4 başladı: B tamponuna her 10 ms'de bir
+[     6.144 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.144 ms] [SENKRON   ] İş parçacığı C1 bekliyor: A tamponu boş
+[     6.172 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.173 ms] [SENKRON   ] İş parçacığı C2 bekliyor: A tamponu boş
+[     6.203 ms] [SİSTEM    ] Tüketici C3 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.204 ms] [SENKRON   ] İş parçacığı C3 bekliyor: B tamponu boş
+[     6.233 ms] [SİSTEM    ] Tüketici C4 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.234 ms] [SENKRON   ] İş parçacığı C4 bekliyor: B tamponu boş
+[     6.419 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[     6.420 ms] [SENKRON   ] İş parçacığı C5 bekliyor: A tamponu boş
+[    16.938 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[    16.939 ms] [ÜRETİM    ] P1, A tamponuna 1000001 ekledi (doluluk 1/5)
+[    16.940 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[    16.954 ms] [SENKRON   ] İş parçacığı P4, B kilidini aldı
+[    16.963 ms] [ÜRETİM    ] P4, B tamponuna 4000001 ekledi (doluluk 1/5)
+[    16.964 ms] [SENKRON   ] İş parçacığı P4, B kilidini bıraktı
+[    16.965 ms] [SENKRON   ] İş parçacığı P3, B kilidini bekliyor
+[    16.973 ms] [SENKRON   ] İş parçacığı P3, B kilidini aldı
+[    16.974 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[    16.979 ms] [ÜRETİM    ] P2, A tamponuna 2000001 ekledi (doluluk 2/5)
+[    16.979 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[    16.980 ms] [ÜRETİM    ] P3, B tamponuna 3000001 ekledi (doluluk 2/5)
+[    16.983 ms] [SENKRON   ] İş parçacığı P3, B kilidini bıraktı
+[    16.987 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[    16.988 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[    16.992 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[    16.997 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[    18.837 ms] [SENKRON   ] İş parçacığı C2, B kilidini bekliyor
+[    18.897 ms] [SENKRON   ] İş parçacığı C4, A kilidini bekliyor
+[    28.055 ms] [SENKRON   ] İş parçacığı P1, A kilidini bekliyor
+[    28.076 ms] [SENKRON   ] İş parçacığı P3, B kilidini bekliyor
+[    28.078 ms] [SENKRON   ] İş parçacığı P2, A kilidini bekliyor
+[    28.080 ms] [SENKRON   ] İş parçacığı P4, B kilidini bekliyor
+[    56.306 ms] [İZLEME    ] Kaynak çekişmesi: A kilidini 4 işçi bekliyor (sahibi: C2)
+[    56.317 ms] [İZLEME    ] Kaynak çekişmesi: B kilidini 4 işçi bekliyor (sahibi: C4)
+[   106.817 ms] [KİLİTLENME] *** KİLİTLENME #1 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 87.9 ms)
+[   106.818 ms] [KİLİTLENME]     döngüde: C2 | tuttuğu kilit: A | B kilidini bekliyor
+[   106.819 ms] [KİLİTLENME]     döngüde: C4 | tuttuğu kilit: B | A kilidini bekliyor
+[   106.820 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A kilidini bekliyor
+[   106.820 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[   106.821 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   106.821 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   106.821 ms] [KİLİTLENME]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   106.822 ms] [KİLİTLENME]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   106.823 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A tamponunda öğe bekliyor
+[   106.823 ms] [KİLİTLENME]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[   132.555 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[   132.560 ms] [İZLEME    ] C2 kurban seçildi: tuttuğu kaynakları bıraktı
+[   132.562 ms] [SENKRON   ] İş parçacığı P1, A kilidini aldı
+[   132.563 ms] [ÜRETİM    ] P1, A tamponuna 1000002 ekledi (doluluk 3/5)
+[   132.563 ms] [SENKRON   ] İş parçacığı P1, A kilidini bıraktı
+[   132.566 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[   132.567 ms] [TÜKETİM   ] C5, A tamponundan 1000001 aldı (doluluk 2/5)
+[   132.567 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[   132.570 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[   132.571 ms] [ÜRETİM    ] P2, A tamponuna 2000002 ekledi (doluluk 3/5)
+[   132.571 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[   132.577 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[   135.005 ms] [SENKRON   ] İş parçacığı C1, B kilidini bekliyor
+[   143.520 ms] [SENKRON   ] İş parçacığı P2, A kilidini bekliyor
+[   143.523 ms] [SENKRON   ] İş parçacığı C5, A kilidini bekliyor
+[   143.526 ms] [SENKRON   ] İş parçacığı P1 bekliyor: A tamponu dolu
+[   143.575 ms] [SENKRON   ] İş parçacığı C2, A kilidini bekliyor
+[   207.637 ms] [KİLİTLENME] *** KİLİTLENME #2 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 72.6 ms)
+[   207.637 ms] [KİLİTLENME]     döngüde: C1 | tuttuğu kilit: A | B kilidini bekliyor
+[   207.638 ms] [KİLİTLENME]     döngüde: C4 | tuttuğu kilit: B | A kilidini bekliyor
+[   207.639 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   207.639 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[   207.639 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   207.640 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   207.640 ms] [KİLİTLENME]     etkilenen (bloke): C2 | A kilidini bekliyor
+[   207.641 ms] [KİLİTLENME]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   207.641 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   207.642 ms] [KİLİTLENME]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[   228.274 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[   228.276 ms] [İZLEME    ] C1 kurban seçildi: tuttuğu kaynakları bıraktı
+[   228.302 ms] [SENKRON   ] İş parçacığı C4, A kilidini aldı
+[   228.303 ms] [TÜKETİM   ] C4, B tamponundan 4000001 aldı (doluluk 1/5)
+[   228.303 ms] [ÜRETİM    ] C4, A tamponuna 4000002 ekledi (doluluk 4/5)
+[   228.304 ms] [SENKRON   ] İş parçacığı C4, A kilidini bıraktı
+[   228.305 ms] [SENKRON   ] İş parçacığı C4, B kilidini bıraktı
+[   228.317 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[   228.318 ms] [ÜRETİM    ] P2, A tamponuna 2000003 ekledi (doluluk 5/5)
+[   228.318 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[   228.320 ms] [SENKRON   ] İş parçacığı P4, B kilidini aldı
+[   228.320 ms] [ÜRETİM    ] P4, B tamponuna 4000002 ekledi (doluluk 2/5)
+[   228.321 ms] [SENKRON   ] İş parçacığı P4, B kilidini bıraktı
+[   228.323 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[   228.326 ms] [SENKRON   ] İş parçacığı P3, B kilidini aldı
+[   228.326 ms] [ÜRETİM    ] P3, B tamponuna 3000002 ekledi (doluluk 3/5)
+[   228.327 ms] [SENKRON   ] İş parçacığı P3, B kilidini bıraktı
+[   228.332 ms] [SENKRON   ] İş parçacığı C3, B kilidini aldı
+[   230.159 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu dolu
+[   230.162 ms] [SENKRON   ] İş parçacığı C2, B kilidini bekliyor
+[   239.011 ms] [SENKRON   ] İş parçacığı P4, B kilidini bekliyor
+[   239.012 ms] [SENKRON   ] İş parçacığı P2 bekliyor: A tamponu dolu
+[   239.019 ms] [SENKRON   ] İş parçacığı C4, B kilidini bekliyor
+[   239.046 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[   239.048 ms] [SENKRON   ] İş parçacığı P3 bekliyor: B tamponu dolu
+[   308.946 ms] [KİLİTLENME] *** KİLİTLENME #3 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 78.8 ms)
+[   308.947 ms] [KİLİTLENME]     döngüde: C2 | tuttuğu kilit: A | B kilidini bekliyor
+[   308.947 ms] [KİLİTLENME]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   308.948 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   308.949 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   308.949 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[   308.950 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   308.950 ms] [KİLİTLENME]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   308.951 ms] [KİLİTLENME]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   308.951 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   308.952 ms] [KİLİTLENME]     kurtarma: C3 kurban seçildi, işlemi geri alınıyor
+[   325.172 ms] [SENKRON   ] İş parçacığı C3, B kilidini bıraktı
+[   325.178 ms] [İZLEME    ] C3 kurban seçildi: tuttuğu kaynakları bıraktı
+[   325.188 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[   326.534 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu dolu
+[   336.082 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[   411.016 ms] [KİLİTLENME] *** KİLİTLENME #4 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 84.5 ms)
+[   411.017 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B kilidini bekliyor
+[   411.018 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   411.018 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   411.019 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   411.019 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[   411.020 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   411.020 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   411.021 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   411.021 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   411.022 ms] [İZLEME    ]     kurtarma: C4 kurban seçildi, işlemi geri alınıyor
+[   416.999 ms] [SENKRON   ] İş parçacığı C4, B kilidini bıraktı
+[   417.001 ms] [İZLEME    ] C4 kurban seçildi: tuttuğu kaynakları bıraktı
+[   417.019 ms] [SENKRON   ] İş parçacığı C3, B kilidini aldı
+[   418.938 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu dolu
+[   427.540 ms] [SENKRON   ] İş parçacığı C4, B kilidini bekliyor
+[   512.802 ms] [KİLİTLENME] *** KİLİTLENME #5 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 93.9 ms)
+[   512.811 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B kilidini bekliyor
+[   512.811 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   512.812 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   512.813 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   512.813 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[   512.814 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   512.814 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   512.814 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   512.815 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   512.815 ms] [İZLEME    ]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[   539.710 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[   539.713 ms] [İZLEME    ] C2 kurban seçildi: tuttuğu kaynakları bıraktı
+[   539.714 ms] [SENKRON   ] İş parçacığı P3, B kilidini bekliyor
+[   539.719 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[   541.712 ms] [SENKRON   ] İş parçacığı C1 bekliyor: B tamponu dolu
+[   549.855 ms] [SENKRON   ] İş parçacığı C2, A kilidini bekliyor
+[   613.139 ms] [KİLİTLENME] *** KİLİTLENME #6 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 71.4 ms)
+[   613.149 ms] [İZLEME    ]     döngüde: C1 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[   613.150 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   613.150 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   613.151 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   613.151 ms] [İZLEME    ]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   613.152 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   613.152 ms] [İZLEME    ]     etkilenen (bloke): C2 | A kilidini bekliyor
+[   613.153 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   613.153 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   613.154 ms] [İZLEME    ]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[   632.628 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[   632.629 ms] [İZLEME    ] C1 kurban seçildi: tuttuğu kaynakları bıraktı
+[   632.632 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[   633.686 ms] [SENKRON   ] İş parçacığı C2 bekliyor: B tamponu dolu
+[   642.680 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[   714.660 ms] [KİLİTLENME] *** KİLİTLENME #7 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 81.0 ms)
+[   714.661 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[   714.662 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   714.662 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   714.663 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   714.663 ms] [İZLEME    ]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   714.664 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   714.664 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   714.665 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   714.665 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   714.666 ms] [İZLEME    ]     kurtarma: C3 kurban seçildi, işlemi geri alınıyor
+[   730.817 ms] [SENKRON   ] İş parçacığı C3, B kilidini bıraktı
+[   730.818 ms] [İZLEME    ] C3 kurban seçildi: tuttuğu kaynakları bıraktı
+[   730.822 ms] [SENKRON   ] İş parçacığı P3, B kilidini aldı
+[   730.823 ms] [ÜRETİM    ] P3, B tamponuna 3000003 ekledi (doluluk 4/5)
+[   730.842 ms] [SENKRON   ] İş parçacığı P3, B kilidini bıraktı
+[   730.853 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[   732.746 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu dolu
+[   740.861 ms] [SENKRON   ] İş parçacığı P3 bekliyor: B tamponu dolu
+[   740.873 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[   815.936 ms] [KİLİTLENME] *** KİLİTLENME #8 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 83.2 ms)
+[   815.937 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[   815.938 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   815.938 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   815.939 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   815.939 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[   815.940 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   815.940 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   815.941 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[   815.941 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   815.941 ms] [İZLEME    ]     kurtarma: C4 kurban seçildi, işlemi geri alınıyor
+[   822.031 ms] [SENKRON   ] İş parçacığı C4, B kilidini bıraktı
+[   822.032 ms] [İZLEME    ] C4 kurban seçildi: tuttuğu kaynakları bıraktı
+[   822.036 ms] [SENKRON   ] İş parçacığı P4, B kilidini aldı
+[   822.037 ms] [ÜRETİM    ] P4, B tamponuna 4000003 ekledi (doluluk 5/5)
+[   822.037 ms] [SENKRON   ] İş parçacığı P4, B kilidini bıraktı
+[   822.051 ms] [SENKRON   ] İş parçacığı C3, B kilidini aldı
+[   823.996 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu dolu
+[   833.094 ms] [SENKRON   ] İş parçacığı P4 bekliyor: B tamponu dolu
+[   833.100 ms] [SENKRON   ] İş parçacığı C4, B kilidini bekliyor
+[   917.113 ms] [KİLİTLENME] *** KİLİTLENME #9 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 93.1 ms)
+[   917.114 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[   917.115 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[   917.115 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[   917.116 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[   917.116 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[   917.117 ms] [İZLEME    ]     etkilenen (bloke): P4 | B tamponunda boş yer bekliyor
+[   917.117 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[   917.118 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   917.118 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[   917.119 ms] [İZLEME    ]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[   947.886 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[   947.890 ms] [İZLEME    ] C2 kurban seçildi: tuttuğu kaynakları bıraktı
+[   947.894 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[   947.896 ms] [TÜKETİM   ] C5, A tamponundan 2000001 aldı (doluluk 4/5)
+[   947.896 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[   947.901 ms] [SENKRON   ] İş parçacığı P2, A kilidini aldı
+[   947.902 ms] [ÜRETİM    ] P2, A tamponuna 2000004 ekledi (doluluk 5/5)
+[   947.903 ms] [SENKRON   ] İş parçacığı P2, A kilidini bıraktı
+[   947.906 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[   949.884 ms] [SENKRON   ] İş parçacığı C1 bekliyor: B tamponu dolu
+[   957.935 ms] [SENKRON   ] İş parçacığı C2, A kilidini bekliyor
+[   958.916 ms] [SENKRON   ] İş parçacığı P2 bekliyor: A tamponu dolu
+[   958.917 ms] [SENKRON   ] İş parçacığı C5, A kilidini bekliyor
+[  1018.232 ms] [KİLİTLENME] *** KİLİTLENME #10 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 68.3 ms)
+[  1018.238 ms] [İZLEME    ]     döngüde: C1 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1018.239 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1018.239 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1018.240 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1018.240 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1018.241 ms] [İZLEME    ]     etkilenen (bloke): P4 | B tamponunda boş yer bekliyor
+[  1018.241 ms] [İZLEME    ]     etkilenen (bloke): C2 | A kilidini bekliyor
+[  1018.242 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[  1018.242 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1018.243 ms] [İZLEME    ]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[  1038.775 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[  1038.777 ms] [İZLEME    ] C1 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1038.781 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[  1040.710 ms] [SENKRON   ] İş parçacığı C2 bekliyor: B tamponu dolu
+[  1049.749 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[  1120.548 ms] [KİLİTLENME] *** KİLİTLENME #11 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 79.8 ms)
+[  1120.549 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1120.550 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1120.550 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1120.551 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1120.551 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1120.552 ms] [İZLEME    ]     etkilenen (bloke): P4 | B tamponunda boş yer bekliyor
+[  1120.552 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1120.553 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[  1120.553 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1120.554 ms] [İZLEME    ]     kurtarma: C3 kurban seçildi, işlemi geri alınıyor
+[  1133.218 ms] [SENKRON   ] İş parçacığı C3, B kilidini bıraktı
+[  1133.221 ms] [İZLEME    ] C3 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1133.223 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[  1134.708 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu dolu
+[  1143.986 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[  1171.610 ms] [İZLEME    ] Uzun süre bloke: P1, 1028 ms'dir A tamponunda boş yer bekliyor
+[  1221.830 ms] [KİLİTLENME] *** KİLİTLENME #12 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 87.1 ms)
+[  1221.831 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1221.832 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1221.832 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1221.833 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1221.833 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1221.834 ms] [İZLEME    ]     etkilenen (bloke): P4 | B tamponunda boş yer bekliyor
+[  1221.834 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1221.835 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[  1221.835 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1221.836 ms] [İZLEME    ]     kurtarma: C4 kurban seçildi, işlemi geri alınıyor
+[  1230.297 ms] [SENKRON   ] İş parçacığı C4, B kilidini bıraktı
+[  1230.299 ms] [İZLEME    ] C4 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1230.320 ms] [SENKRON   ] İş parçacığı C3, B kilidini aldı
+[  1232.293 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu dolu
+[  1240.854 ms] [SENKRON   ] İş parçacığı C4, B kilidini bekliyor
+[  1322.075 ms] [KİLİTLENME] *** KİLİTLENME #13 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 89.8 ms)
+[  1322.076 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1322.076 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1322.077 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1322.077 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1322.078 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1322.078 ms] [İZLEME    ]     etkilenen (bloke): P4 | B tamponunda boş yer bekliyor
+[  1322.079 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1322.079 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[  1322.080 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1322.080 ms] [İZLEME    ]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[  1353.651 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[  1353.652 ms] [İZLEME    ] C2 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1353.696 ms] [SENKRON   ] İş parçacığı C5, A kilidini aldı
+[  1353.696 ms] [TÜKETİM   ] C5, A tamponundan 1000002 aldı (doluluk 4/5)
+[  1353.697 ms] [SENKRON   ] İş parçacığı C5, A kilidini bıraktı
+[  1353.702 ms] [SENKRON   ] İş parçacığı C3, A kilidini aldı
+[  1353.702 ms] [TÜKETİM   ] C3, B tamponundan 3000001 aldı (doluluk 4/5)
+[  1353.703 ms] [ÜRETİM    ] C3, A tamponuna 3000002 ekledi (doluluk 5/5)
+[  1353.703 ms] [SENKRON   ] İş parçacığı C3, A kilidini bıraktı
+[  1353.704 ms] [SENKRON   ] İş parçacığı C3, B kilidini bıraktı
+[  1353.708 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[  1353.714 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[  1353.729 ms] [SENKRON   ] İş parçacığı P4, B kilidini bekliyor
+[  1355.856 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu dolu
+[  1355.889 ms] [SENKRON   ] İş parçacığı C1 bekliyor: B tamponu dolu
+[  1363.723 ms] [SENKRON   ] İş parçacığı C2, A kilidini bekliyor
+[  1364.673 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[  1364.684 ms] [SENKRON   ] İş parçacığı C5, A kilidini bekliyor
+[  1372.883 ms] [İZLEME    ] Kaynak çekişmesi: B kilidini 2 işçi bekliyor (sahibi: C4)
+[  1423.381 ms] [KİLİTLENME] *** KİLİTLENME #14 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 67.5 ms)
+[  1423.382 ms] [İZLEME    ]     döngüde: C1 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1423.383 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1423.383 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1423.384 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1423.384 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1423.385 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1423.385 ms] [İZLEME    ]     etkilenen (bloke): C2 | A kilidini bekliyor
+[  1423.386 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[  1423.386 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1423.387 ms] [İZLEME    ]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[  1449.147 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[  1449.151 ms] [İZLEME    ] C1 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1449.154 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[  1451.142 ms] [SENKRON   ] İş parçacığı C2 bekliyor: B tamponu dolu
+[  1459.698 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[  1525.344 ms] [KİLİTLENME] *** KİLİTLENME #15 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 74.2 ms)
+[  1525.345 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1525.346 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1525.346 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1525.347 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1525.347 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1525.348 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1525.348 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1525.349 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[  1525.349 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1525.350 ms] [İZLEME    ]     kurtarma: C4 kurban seçildi, işlemi geri alınıyor
+[  1543.063 ms] [SENKRON   ] İş parçacığı C4, B kilidini bıraktı
+[  1543.065 ms] [İZLEME    ] C4 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1543.067 ms] [SENKRON   ] İş parçacığı C3, B kilidini aldı
+[  1545.102 ms] [SENKRON   ] İş parçacığı C3 bekliyor: A tamponu dolu
+[  1554.023 ms] [SENKRON   ] İş parçacığı C4, B kilidini bekliyor
+[  1627.206 ms] [KİLİTLENME] *** KİLİTLENME #16 *** döngüsel bekleme: C2 -> C3 -> C2 (tespit süresi 82.1 ms)
+[  1627.207 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1627.207 ms] [İZLEME    ]     döngüde: C3 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1627.208 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1627.208 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1627.209 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1627.209 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1627.210 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1627.210 ms] [İZLEME    ]     etkilenen (bloke): C4 | B kilidini bekliyor
+[  1627.211 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1627.211 ms] [İZLEME    ]     kurtarma: C3 kurban seçildi, işlemi geri alınıyor
+[  1638.017 ms] [SENKRON   ] İş parçacığı C3, B kilidini bıraktı
+[  1638.019 ms] [İZLEME    ] C3 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1638.044 ms] [SENKRON   ] İş parçacığı C4, B kilidini aldı
+[  1640.039 ms] [SENKRON   ] İş parçacığı C4 bekliyor: A tamponu dolu
+[  1648.316 ms] [SENKRON   ] İş parçacığı C3, B kilidini bekliyor
+[  1728.431 ms] [KİLİTLENME] *** KİLİTLENME #17 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 88.4 ms)
+[  1728.432 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1728.433 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1728.433 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1728.434 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1728.434 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1728.435 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1728.435 ms] [İZLEME    ]     etkilenen (bloke): C1 | A kilidini bekliyor
+[  1728.436 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[  1728.436 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1728.436 ms] [İZLEME    ]     kurtarma: C2 kurban seçildi, işlemi geri alınıyor
+[  1729.346 ms] [SENKRON   ] İş parçacığı C2, A kilidini bıraktı
+[  1729.347 ms] [İZLEME    ] C2 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1729.350 ms] [SENKRON   ] İş parçacığı C1, A kilidini aldı
+[  1731.339 ms] [SENKRON   ] İş parçacığı C1 bekliyor: B tamponu dolu
+[  1739.892 ms] [SENKRON   ] İş parçacığı C2, A kilidini bekliyor
+[  1778.768 ms] [İZLEME    ] Uzun süre bloke: P3, 1038 ms'dir B tamponunda boş yer bekliyor
+[  1829.232 ms] [KİLİTLENME] *** KİLİTLENME #18 *** döngüsel bekleme: C1 -> C4 -> C1 (tespit süresi 97.9 ms)
+[  1829.233 ms] [İZLEME    ]     döngüde: C1 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1829.233 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1829.234 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1829.234 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1829.235 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1829.235 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor
+[  1829.236 ms] [İZLEME    ]     etkilenen (bloke): C2 | A kilidini bekliyor
+[  1829.236 ms] [İZLEME    ]     etkilenen (bloke): C3 | B kilidini bekliyor
+[  1829.237 ms] [İZLEME    ]     etkilenen (bloke): C5 | A kilidini bekliyor
+[  1829.237 ms] [İZLEME    ]     kurtarma: C1 kurban seçildi, işlemi geri alınıyor
+[  1853.763 ms] [SENKRON   ] İş parçacığı C1, A kilidini bıraktı
+[  1853.765 ms] [İZLEME    ] C1 kurban seçildi: tuttuğu kaynakları bıraktı
+[  1853.767 ms] [SENKRON   ] İş parçacığı C2, A kilidini aldı
+[  1856.007 ms] [SENKRON   ] İş parçacığı C2 bekliyor: B tamponu dolu
+[  1864.048 ms] [SENKRON   ] İş parçacığı C1, A kilidini bekliyor
+[  1930.598 ms] [KİLİTLENME] *** KİLİTLENME #19 *** döngüsel bekleme: C2 -> C4 -> C2 (tespit süresi 74.6 ms)
+[  1930.598 ms] [İZLEME    ]     döngüde: C2 | tuttuğu kilit: A | B tamponunda boş yer bekliyor
+[  1930.599 ms] [İZLEME    ]     döngüde: C4 | tuttuğu kilit: B | A tamponunda boş yer bekliyor
+[  1930.600 ms] [İZLEME    ]     etkilenen (bloke): P1 | A tamponunda boş yer bekliyor
+[  1930.600 ms] [İZLEME    ]     etkilenen (bloke): P2 | A tamponunda boş yer bekliyor
+[  1930.601 ms] [İZLEME    ]     etkilenen (bloke): P3 | B tamponunda boş yer bekliyor
+[  1930.601 ms] [İZLEME    ]     etkilenen (bloke): P4 | B kilidini bekliyor

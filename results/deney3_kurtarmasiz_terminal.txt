@@ -1,0 +1,71 @@
+[     3.652 ms] [SİSTEM    ] Yapılandırma: configs/deney3_kurtarmasiz.conf | 2 tampon, 9 iş parçacığı, 10 s | kilitleme: nested | kurtarma: kapalı
+[     5.965 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.983 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     6.059 ms] [SİSTEM    ] Üretici P3 başladı: B tamponuna her 10 ms'de bir
+[     6.150 ms] [SİSTEM    ] Üretici P4 başladı: B tamponuna her 10 ms'de bir
+[     6.191 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.225 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, çıktı tamponu B, işleme süresi 10 ms
+[     6.259 ms] [SİSTEM    ] Tüketici C3 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.292 ms] [SİSTEM    ] Tüketici C4 başladı: B tamponundan okur, çıktı tamponu A, işleme süresi 10 ms
+[     6.323 ms] [SİSTEM    ] Tüketici C5 başladı: A tamponundan okur, işleme süresi 10 ms
+[   106.928 ms] [KİLİTLENME] *** KİLİTLENME #1 *** döngüsel bekleme: C1 -> C3 -> C1 (tespit süresi 87.9 ms)
+[   106.929 ms] [KİLİTLENME]     döngüde: C1 | tuttuğu kilit: A | B kilidini bekliyor
+[   106.930 ms] [KİLİTLENME]     döngüde: C3 | tuttuğu kilit: B | A kilidini bekliyor
+[   106.930 ms] [KİLİTLENME]     etkilenen (bloke): P1 | A kilidini bekliyor
+[   106.931 ms] [KİLİTLENME]     etkilenen (bloke): P2 | A kilidini bekliyor
+[   106.931 ms] [KİLİTLENME]     etkilenen (bloke): P3 | B kilidini bekliyor
+[   106.932 ms] [KİLİTLENME]     etkilenen (bloke): P4 | B kilidini bekliyor
+[   106.932 ms] [KİLİTLENME]     etkilenen (bloke): C2 | A tamponunda öğe bekliyor
+[   106.933 ms] [KİLİTLENME]     etkilenen (bloke): C4 | B kilidini bekliyor
+[   106.933 ms] [KİLİTLENME]     etkilenen (bloke): C5 | A tamponunda öğe bekliyor
+[   106.934 ms] [KİLİTLENME]     kurtarma kapalı: döngüdeki işçiler süre bitene kadar bloke kalacak
+[ 10052.235 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
+
+==================== SONUÇ ÖZETİ: deney3_kurtarmasiz ====================
+Çalışma süresi            : 10.009 s (4 üretici, 5 tüketici)
+
+--- Verim (throughput) ---
+Üretilen öğe              : 3 (0.30 öğe/s)
+Tüketim işlemi            : 1 (0.10 işlem/s)
+  bunun aktarımı          : 1
+  sistemden çıkan         : 0 (0.00 öğe/s)
+
+--- Bekleme ve bloke olma ---
+Ort. kilit bekleme        : 4995.2027 ms / istek
+Ort. semafor bekleme      : 1336.364 ms / istek (tampon dolu/boş)
+Öğenin tamponda kalışı    : 9995.789 ms (ortalama)
+Üretici bloke oranı       : %99.78
+Tüketici bloke oranı      : %99.96
+En uzun tek bloke         : 10006.6 ms
+CPU kullanımı             : %0.248 (tek çekirdeğe göre)
+
+--- Kilitlenme ve çekişme ---
+Tespit edilen kilitlenme  : 1 (dakikada 5.99)
+Kurtarma ile çözülen      : 0
+İlk kilitlenme            : 15.4 ms
+Tespit süresi             : ort. 87.9 ms, en fazla 87.9 ms
+Çekişmeli kilit alımı     : 2 / 7 (%28.57)
+Çekişme olayı (2+ bekleyen): 2, aynı kilitte en çok bekleyen: 4
+Uzun süreli bloke (>1 s)  : 9
+İzleyici tarama sayısı    : 197
+
+--- İş parçacıkları ---
+ad      tür       işlem   bloke sayısı   toplam bloke(ms)   en uzun(ms)   geri alma
+P1      üretici       1              1             9984.6        9984.6           0
+P2      üretici       0              1             9995.7        9995.7           0
+P3      üretici       1              1             9984.6        9984.6           0
+P4      üretici       1              2             9984.6        9984.6           0
+C1      tüketici      0              2            10004.6        9993.7           0
+C2      tüketici      1              2            10006.6       10006.6           0
+C3      tüketici      0              2            10004.6        9993.8           0
+C4      tüketici      0              2            10006.5        9995.7           0
+C5      tüketici      0              1            10006.5       10006.5           0
+
+--- Tamponlar ---
+A[5]: en yüksek doluluk 1, bitişte kalan 0, kilit alımı 3, ort. kilit bekleme 0.0002 ms
+B[5]: en yüksek doluluk 3, bitişte kalan 3, kilit alımı 4, ort. kilit bekleme 0.0026 ms
+
+--- Senkronizasyon doğrulaması ---
+Öğe sayısı korunumu : 3 üretilen = 0 çıkan + 0 bırakılan + 3 kalan -> DOĞRU
+Değer toplamı       : giren 8000004, çıkan 8000004 -> DOĞRU
+Karşılıklı dışlama  : 7 kritik bölge girişinde 0 ihlal -> DOĞRU
