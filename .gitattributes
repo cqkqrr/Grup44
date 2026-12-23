@@ -1,0 +1,5 @@
+# Satır sonları her sistemde LF olsun (test betiği CRLF ile çalışmaz)
+* text=auto eol=lf
+*.pdf binary
+# Bu test dosyası bilerek CRLF ve BOM içerir
+tests/configs/notepad.conf -text
