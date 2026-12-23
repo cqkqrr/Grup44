@@ -17,7 +17,7 @@ kullanıcıya gösterir ve istenirse çözer.
 ## Derleme ve çalıştırma
 
 Gerekenler: GCC ve GNU Make. Windows'ta [w64devkit](https://github.com/skeeto/w64devkit) ile
-geliştirildi ve denendi. Kod Linux'a uygun yazıldı.
+geliştirildi ve denendi. Linux'ta da (Ubuntu 26.04, GCC 15.2) derlenip test edildi.
 
 ```
 make                  # bin/prodcons (Windows'ta bin/prodcons.exe)
