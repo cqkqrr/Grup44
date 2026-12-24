@@ -1,46 +1,46 @@
-[     1.295 ms] [SİSTEM    ] Yapılandırma: configs/deney1.conf | 1 tampon, 4 iş parçacığı, 60 s | kilitleme: safe | kurtarma: açık
-[     1.518 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
-[     1.575 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
-[     1.727 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, işleme süresi 10 ms
-[     1.881 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, işleme süresi 10 ms
-[ 60015.002 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
+[     4.470 ms] [SİSTEM    ] Yapılandırma: configs/deney1.conf | 1 tampon, 4 iş parçacığı, 60 s | kilitleme: safe | kurtarma: açık
+[     5.827 ms] [SİSTEM    ] Üretici P1 başladı: A tamponuna her 10 ms'de bir
+[     5.846 ms] [SİSTEM    ] Üretici P2 başladı: A tamponuna her 10 ms'de bir
+[     5.891 ms] [SİSTEM    ] Tüketici C1 başladı: A tamponundan okur, işleme süresi 10 ms
+[     5.958 ms] [SİSTEM    ] Tüketici C2 başladı: A tamponundan okur, işleme süresi 10 ms
+[ 60042.501 ms] [SİSTEM    ] Süre doldu, tüm iş parçacıkları düzgün biçimde sonlandı
 
 ==================== SONUÇ ÖZETİ: deney1 ====================
-Çalışma süresi            : 60.014 s (2 üretici, 2 tüketici)
+Çalışma süresi            : 60.013 s (2 üretici, 2 tüketici)
 
 --- Verim (throughput) ---
-Üretilen öğe              : 11217 (186.91 öğe/s)
-Tüketim işlemi            : 11211 (186.81 işlem/s)
+Üretilen öğe              : 11236 (187.23 öğe/s)
+Tüketim işlemi            : 11231 (187.14 işlem/s)
   bunun aktarımı          : 0
-  sistemden çıkan         : 11211 (186.81 öğe/s)
+  sistemden çıkan         : 11231 (187.14 öğe/s)
 
 --- Bekleme ve bloke olma ---
-Ort. kilit bekleme        : 0.0068 ms / istek
-Ort. semafor bekleme      : 0.010 ms / istek (tampon dolu/boş)
-Öğenin tamponda kalışı    : 9.715 ms (ortalama)
-Üretici bloke oranı       : %0.08
-Tüketici bloke oranı      : %0.23
-En uzun tek bloke         : 16.4 ms
-CPU kullanımı             : %1.300 (tek çekirdeğe göre)
+Ort. kilit bekleme        : 0.0010 ms / istek
+Ort. semafor bekleme      : 0.005 ms / istek (tampon dolu/boş)
+Öğenin tamponda kalışı    : 20.618 ms (ortalama)
+Üretici bloke oranı       : %0.07
+Tüketici bloke oranı      : %0.03
+En uzun tek bloke         : 11.0 ms
+CPU kullanımı             : %0.269 (tek çekirdeğe göre)
 
 --- Kilitlenme ve çekişme ---
 Tespit edilen kilitlenme  : 0 (dakikada 0.00)
-Çekişmeli kilit alımı     : 2928 / 22428 (%13.06)
-Çekişme olayı (2+ bekleyen): 6, aynı kilitte en çok bekleyen: 3
+Çekişmeli kilit alımı     : 1188 / 22467 (%5.29)
+Çekişme olayı (2+ bekleyen): 1, aynı kilitte en çok bekleyen: 2
 Uzun süreli bloke (>1 s)  : 0
-İzleyici tarama sayısı    : 1179
+İzleyici tarama sayısı    : 1180
 
 --- İş parçacıkları ---
 ad      tür       işlem   bloke sayısı   toplam bloke(ms)   en uzun(ms)   geri alma
-P1      üretici    5608            736               47.6           0.6           0
-P2      üretici    5609            713               44.6           0.5           0
-C1      tüketici   5606           1497              136.2          16.4           0
-C2      tüketici   5605           1493              144.7          15.2           0
+P1      üretici    5617            920               40.3           0.9           0
+P2      üretici    5619           1055               48.2           1.0           0
+C1      tüketici   5618            353               19.9          11.0           0
+C2      tüketici   5613            275               17.0          11.0           0
 
 --- Tamponlar ---
-A[6]: en yüksek doluluk 6, bitişte kalan 6, kilit alımı 22428, ort. kilit bekleme 0.0068 ms
+A[6]: en yüksek doluluk 6, bitişte kalan 5, kilit alımı 22467, ort. kilit bekleme 0.0010 ms
 
 --- Senkronizasyon doğrulaması ---
-Öğe sayısı korunumu : 11217 üretilen = 11211 çıkan + 0 bırakılan + 6 kalan -> DOĞRU
-Değer toplamı       : giren 16857460881, çıkan 16857460881 -> DOĞRU
-Karşılıklı dışlama  : 22428 kritik bölge girişinde 0 ihlal -> DOĞRU
+Öğe sayısı korunumu : 11236 üretilen = 11231 çıkan + 0 bırakılan + 5 kalan -> DOĞRU
+Değer toplamı       : giren 16886567543, çıkan 16886567543 -> DOĞRU
+Karşılıklı dışlama  : 22467 kritik bölge girişinde 0 ihlal -> DOĞRU

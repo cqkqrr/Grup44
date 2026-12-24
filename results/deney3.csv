@@ -1,2 +1,2 @@
 deney,sure_s,uretilen,tuketim_islemi,cikan,uretim_hizi,tuketim_hizi,ort_kilit_bekleme_ms,ort_semafor_bekleme_ms,uretici_bloke_yuzde,tuketici_bloke_yuzde,maks_bloke_ms,ort_tamponda_kalma_ms,kilit_alimi,cekismeli_alim,cpu_yuzde,kilitlenme,kilitlenme_dk,ort_tespit_ms
-deney3,60.061,158,191,149,2.63,3.18,214.6175,194.150,99.23,96.74,7143.5,2737.513,982,921,1.089,589,588.40,83.7
+deney3,60.038,127,163,118,2.12,2.71,215.9312,212.355,99.38,96.86,10364.4,3371.878,927,864,0.260,589,588.63,84.0
