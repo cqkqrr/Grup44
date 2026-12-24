@@ -25,7 +25,7 @@ make run              # ödevdeki örnek yapılandırma (20 s)
 make test             # birim ve sistem testleri (~10 s)
 make deneyler         # beş deney, sırayla (5 dakika)
 make -j5 deneyler     # beş deney, aynı anda (1 dakika)
-make ekdeneyler       # Deney 3'ün karşılaştırma koşuları
+make ekdeneyler       # Deney 3'ün karşılaştırma koşuları ve boş tampon deneyi
 make clean
 ```
 
